@@ -1,8 +1,8 @@
 {
   "title": "AI Detector Humanizer Pricing: Plans and Credits",
-  "description": "Check AI text free in your browser. Pay only for cloud rewrites: Pro at $5 a month, $50 a year, or a $2.99 credit pack of 80 generations that never expire.",
+  "description": "Check AI text free in your browser with AI Detector Humanizer. The paid cloud plans and credit packs are coming soon — today checking and rewriting run free on your own device, with no account.",
   "h1": "Pricing: free to use, paid for cloud rewrites",
-  "heroText": "Checking a draft and rewriting it on your own device is free, with no account. The plans buy the one thing the browser cannot do: cloud processing on a stronger cloud model, for texts the on-device rewrite leaves sounding stiff. Every paid result shows its AI score so you can compare before and after.",
+  "heroText": "The browser tool itself costs nothing: paste a draft, rewrite it in the tone you choose, and compare both scores without creating anything. The plans buy the one thing the browser cannot do: cloud processing on a stronger cloud model, for texts the on-device rewrite leaves sounding stiff. Every paid result shows its AI score so you can compare before and after.",
   "ctas": [
     {
       "label": "Use the free tool",
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "For checking and rewriting on your own device. No sign-up, no card, no daily count. The free result is made in your browser and your text is never uploaded. Cloud processing is not included; that is what the paid options add."
+          "body": "For checking and rewriting on your own device, as much as you like. The rewrite runs in your browser and your text is never uploaded. Cloud processing is not included; that is what the paid options add."
         },
         {
           "title": "Pro",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "The same plan for people staying a year: $4.17 a month, save 17%, billed $50 yearly. 320 cloud generations a month, resetting monthly."
+          "body": "The same plan for people staying a year: $4.17 a month, save 17%, billed $50 yearly, with the same allowance terms as the monthly plan."
         },
         {
           "title": "Credit pack",
@@ -41,6 +41,7 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "Plan",
           "Free",
           "Pro",
           "Pro yearly",
@@ -109,7 +110,7 @@
     },
     {
       "question": "How does the monthly allowance work?",
-      "answer": "Pro includes 320 cloud generations that reset each billing month; unused ones do not roll over. When the allowance is used up, the tool says so plainly and points you back to the free on-device rewrite until the next reset."
+      "answer": "A subscription's allowance starts fresh on the day each billing period renews, and unused generations do not roll over to the next one. When it runs out, the tool says so plainly and points you back to the free on-device rewrite until the reset."
     },
     {
       "question": "Do credit pack generations expire?",
@@ -160,7 +161,7 @@
             "name": "How does the monthly allowance work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro includes 320 cloud generations that reset each billing month; unused ones do not roll over. When the allowance is used up, the tool says so plainly and points you back to the free on-device rewrite until the next reset."
+              "text": "A subscription's allowance starts fresh on the day each billing period renews, and unused generations do not roll over to the next one. When it runs out, the tool says so plainly and points you back to the free on-device rewrite until the reset."
             }
           },
           {

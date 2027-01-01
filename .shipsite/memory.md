@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2027-01-01 · The primary keyword sat at 0.988%, just under its 1% floor — place it naturally in hero, section bodies and FAQ answers to stay in the 1-3% band, never twice in one sentence. — why: QA sent it back on / (from copy agent)
 - 2027-01-01 · Never seed wrangler.toml with invented WAFFO_PRODUCT_*/WAFFO_STORE_ID values: Waffo products and the store exist only after the owner's payment keys arrive, created/looked up by the store command in owner-accounts.md. Un — why: t10: placeholder ids I wrote made /api/pay/status report three non-existent products; removed the WAFFO_* vars until real products exist. (from run_12cb33a8-5c6)

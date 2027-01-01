@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Closing, Cards, Faq, Field, HeroTool, inline, Points, PrimaryAction, Section, ToolFrame } from "../Layout";
+import { SectionTable } from "./inner";
 import { SiteFooter, SiteFrame, SiteHeader } from "../site/SiteChrome";
 import { DETECTOR_MODEL } from "../../lib/humanizer/model-info";
 import { SHORT_TEXT_WORDS, type ToneId } from "../../lib/humanizer/text";
@@ -20,6 +21,7 @@ import "./home/home.css";
 type Strings = ToolStrings;
 
 type CopySection = {
+  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
   id: string;
   title: string;
   body?: string;
@@ -600,6 +602,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     return (
       <Section key={section.id} id={section.id} title={section.title} lead={section.body} band={band}>
         {stepsFirst && section.steps?.length ? <Points items={section.steps} ordered /> : null}
+        {section.table ? <SectionTable table={section.table} /> : null}
         {section.items?.length ? (
           useCards ? (
             <Cards>

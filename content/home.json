@@ -2,7 +2,7 @@
   "title": "AI Detector Humanizer: Rewrite and Compare Scores",
   "description": "Check an English draft, rewrite it in your chosen tone, and compare both scores. The free browser tool shows the full rewrite without sign-up.",
   "h1": "AI Detector Humanizer",
-  "heroText": "Paste a stiff or flagged English draft, see its reading from the built-in AI detector, rewrite it in the tone you choose, and compare the before and after scores on the same page. The rewrite runs in your browser and is free: no sign-up, no daily count, and you get the complete editable text to copy the rewrite from — not a preview that stops after a few lines.",
+  "heroText": "Paste a stiff or flagged English draft, see its reading from the built-in AI detector, rewrite it in the tone you choose, and compare the before and after scores on the same page with AI Detector Humanizer. The rewrite runs in your browser and is free: no sign-up, no daily count, and you get the complete editable text to copy the rewrite from — not a preview that stops after a few lines.",
   "ctas": [
     {
       "label": "Paste your draft and check it",
@@ -38,11 +38,11 @@
     {
       "id": "worked-example",
       "title": "A worked example",
-      "body": "Here is the same input, setting and result you get, so you can judge the output before you paste anything of your own. Every figure below is reproducible: run the same sentences through the tool on this page and you are checking the same reading the example shows.",
+      "body": "Here is the same input, setting and result you get from AI Detector Humanizer, so you can judge the output before you paste anything of your own. Every figure below is reproducible: run the same sentences through the tool on this page and you are checking the same reading the example shows.",
       "items": [
         {
           "title": "A second example: the client email",
-          "body": "The same flow handles a stiff opening line: \"We are reaching out to inform you that pursuant to our recent alignment discussions, a strategic pivot has been effectuated.\" AI Detector Humanizer rewrites it in a friendly tone as \"After our chat last week, we've decided to change direction — here's what that means for your project.\" Different tone, same facts, and the same two readings sit underneath for comparison."
+          "body": "The same flow handles a stiff opening line — the second row of the table above. Different tone, same facts, and the same two readings sit underneath for comparison."
         },
         {
           "title": "Run your own draft",
@@ -64,7 +64,7 @@
         },
         {
           "title": "3. The rewrite, in the tone you choose",
-          "body": "Pick a writing tone — plain professional is the default — and run the rewrite. The same paragraph comes back as \"Our new onboarding flow is live. We rebuilt it to be simpler: new accounts are set up in one screen instead of five, and the guide now opens beside the setup steps.\" The stock phrases are gone, the rhythm varies, and the facts are untouched."
+          "body": "Pick a writing tone — plain professional is the default — and run the rewrite. What comes back is the rewritten line in the table below: the stock phrases are gone, the rhythm varies, and the facts are untouched."
         },
         {
           "title": "4. The before and after scores",
@@ -74,12 +74,32 @@
           "title": "5. Copy the rewrite",
           "body": "One button copies the complete rewritten text to your clipboard, ready to paste into your draft. Nothing is trimmed at the free size, and the result stays editable on the page, so you can fix a phrase before you take it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The worked example before and after, with what the rewrite changed",
+        "columns": ["Original line", "Rewritten line", "What changed"],
+        "rows": [
+          {
+            "cells": [
+              "\"In today's fast-paced digital landscape, it is important to note that recent changes have substantially improved the onboarding experience. Furthermore, this robust framework ensures seamless integration for all stakeholders going forward.\"",
+              "\"Our new onboarding flow is live. We rebuilt it to be simpler: new accounts are set up in one screen instead of five, and the guide now opens beside the setup steps.\"",
+              "Stock transitions and inflated verbs are gone, the rhythm varies, and no fact moves — the rewrite works on how the sentences sound."
+            ]
+          },
+          {
+            "cells": [
+              "\"We are reaching out to inform you that pursuant to our recent alignment discussions, a strategic pivot has been effectuated.\"",
+              "\"After our chat last week, we've decided to change direction — here's what that means for your project.\"",
+              "Friendly tone on the same facts: the alignment chat and the change of direction survive; the stiff, formal phrasing does not."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "tone-and-meaning",
       "title": "Tone changes, meaning stays",
-      "body": "A rewrite is only worth delivering if it says what your draft said. This tool is built for drafts you have to defend — numbers, quotes and conditions — so the rewrite works on how sentences sound and move, and leaves your facts where you put them.",
+      "body": "A rewrite is only worth delivering if it says what your draft said. AI Detector Humanizer is built for drafts you have to defend — numbers, quotes and conditions — so the rewrite works on how sentences sound and move, and leaves your facts where you put them.",
       "items": [
         {
           "title": "What the rewrite targets",
@@ -95,11 +115,11 @@
         },
         {
           "title": "The honest limit",
-          "body": "A lower reading is not a guarantee about any other detector, and it says nothing about who wrote the text. It measures this draft against this detector, twice."
+          "body": "A lower AI Detector Humanizer reading is not a guarantee about any other detector, and it says nothing about who wrote the text. It measures this draft against this detector, twice."
         },
         {
           "title": "The tone options",
-          "body": "Plain professional suits client deliverables and reports. Friendly suits newsletters and community updates. Formal suits documentation and letters. Each setting rewrites the same draft differently, so you can run two and keep the version you would actually send."
+          "body": "Each setting rewrites the same draft differently, so you can run two and keep the version you would actually send. The table above shows what each tone suits."
         },
         {
           "title": "Edit by hand first",
@@ -127,12 +147,21 @@
           "title": "Record the reason for an edit",
           "body": "If a client asks why a sentence changed, point to a specific reader problem. For example, ‘I moved the delivery date next to the shipping fee because the two details answer the same purchase question’ gives the client something concrete to approve or reverse."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each writing tone suits",
+        "columns": ["Tone", "Suits"],
+        "rows": [
+          { "cells": ["Plain professional", "Client deliverables and reports"] },
+          { "cells": ["Friendly", "Newsletters and community updates"] },
+          { "cells": ["Formal", "Documentation and letters"] }
+        ]
+      }
     },
     {
       "id": "reading-scores",
       "title": "Reading the scores",
-      "body": "The score is a reference reading from one fixed detector, shown for your original and your rewrite under identical conditions. Treated that way it answers a real question; treated as a verdict it misleads.",
+      "body": "The score is a reference reading from one fixed detector, shown for your original and your rewrite under identical conditions — the same pair of numbers AI Detector Humanizer puts side by side. Treated that way it answers a real question; treated as a verdict it misleads.",
       "items": [
         {
           "title": "Same ruler, twice",
@@ -144,7 +173,7 @@
         },
         {
           "title": "False positives are real",
-          "body": "Detectors flag human writing too, especially formal, non-native or heavily edited text. A human-written draft can score high, and no reading on this page changes that. If a score matters to someone else, show them the writing, not the number."
+          "body": "A human-written draft can score high: formal, legal or heavily edited text carries the same even rhythm detectors read as a machine pattern. If a score matters to someone else, show them the writing, not the number."
         },
         {
           "title": "What the score is not",
@@ -160,14 +189,14 @@
         },
         {
           "title": "How ours is built",
-          "body": "The reading runs on a fixed model whose scoring rules do not change between your two checks. The page How scores work explains what the number reads and where it is honest about noise."
+          "body": "The AI Detector Humanizer reading runs on a fixed model whose scoring rules do not change between your two checks. The page How scores work explains what the number reads and where it is honest about noise."
         }
       ]
     },
     {
       "id": "troubleshooting",
       "title": "When the rewrite is not right",
-      "body": "Most bad results have a plain cause and a plain fix. Work through these before you decide the tool is not for your draft.",
+      "body": "Most bad results have a plain cause and a plain fix. Work through these before you decide AI Detector Humanizer is not for your draft.",
       "steps": [
         {
           "title": "The score barely moved",
@@ -243,7 +272,7 @@
     },
     {
       "question": "What does the rewrite do to quotes, numbers and names?",
-      "answer": "The rewrite works on sentence rhythm and wording, not on facts. Quoted material, figures, names and stated conditions are meant to survive unchanged, and the diff shows every change so you can verify each one. If a rewrite ever touches a fact, reject that sentence and keep or retype your original wording — the result stays editable for exactly that purpose."
+      "answer": "The AI Detector Humanizer rewrite works on sentence rhythm and wording, not on facts. Quoted material, figures, names and stated conditions are meant to survive unchanged, and the diff shows every change so you can verify each one. If a rewrite ever touches a fact, reject that sentence and keep or retype your original wording — the result stays editable for exactly that purpose."
     },
     {
       "question": "How long can my draft be on the free version?",
@@ -251,7 +280,7 @@
     },
     {
       "question": "Why does my score go up sometimes after rewriting?",
-      "answer": "A reading can rise when a rewrite trades detector-friendly patterns for phrasing that fits your voice, or when the draft is too short for the change to register. The tool shows the signed difference rather than hiding it. Try another writing tone, edit a sentence yourself and rewrite again, and judge the result by reading it, not by the number alone."
+      "answer": "A reading can rise when a rewrite trades detector-friendly patterns for phrasing that fits your voice, or when the draft is too short for the change to register. AI Detector Humanizer shows the signed difference rather than hiding it. Try another writing tone, edit a sentence yourself and rewrite again, and judge the result by reading it, not by the number alone."
     },
     {
       "question": "Does AI Detector Humanizer work on a phone?",
@@ -263,7 +292,7 @@
     },
     {
       "question": "Who runs AI Detector Humanizer?",
-      "answer": "It is an independent site run by its owner, with no company name behind it and no affiliation with any detector or writing tool it mentions. That independence is also why the page never promises a particular score: it has nothing to sell except the rewrite, the comparison, and a paid plan for longer drafts. The about page gives the details."
+      "answer": "AI Detector Humanizer is an independent site run by its owner, with no company name behind it and no affiliation with any detector or writing tool it mentions. That independence is also why the page never promises a particular score: it has nothing to sell except the rewrite, the comparison, and a paid plan for longer drafts. The about page gives the details."
     },
     {
       "question": "Can the tool write my draft for me?",
@@ -327,7 +356,7 @@
             "name": "Is AI Detector Humanizer free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The check, the rewrite in your chosen tone, and the before-and-after comparison are free and run in your browser, with no account and no daily limit to track. The paid plans buy processing on a stronger cloud model, metered per generation."
+              "text": "Yes. The check, the rewrite in your chosen tone, and the before-and-after comparison are free and run in your browser, with no account and no daily limit to track. The paid plans buy a different thing: processing on a stronger cloud model, which is metered per generation. Nothing on the free path is cut short or watered down to move you to a plan."
             }
           },
           {
@@ -335,7 +364,7 @@
             "name": "Does my text get uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On the free path, no. The check and rewrite run on your own device, and your draft never leaves it. Only when you deliberately use a paid cloud generation does your input travel to this site's server to be processed by a stronger model, and it is kept only for that request."
+              "text": "On the free path, no. The check and rewrite run on your own device, and your draft never leaves it — close the tab and it is gone. Only when you deliberately use the paid cloud plan does your input travel to this site's server to be processed by a stronger model, and it is kept only for that request."
             }
           },
           {
@@ -343,7 +372,7 @@
             "name": "Will a lower score get my draft past every AI detector?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. This site shows both readings from one fixed detector so you can judge whether your rewrite reads more naturally. Other detectors use different models and will disagree; some flag human writing. Deliver drafts you have actually read and stand behind."
+              "text": "No, and any tool promising that is selling something it cannot see. This site shows both readings from one fixed detector so you can judge whether your rewrite reads more naturally. Other detectors use different models and will disagree; some flag human writing, especially formal or non-native English. Deliver drafts you have actually read and stand behind."
             }
           },
           {
@@ -351,7 +380,7 @@
             "name": "What does the rewrite do to quotes, numbers and names?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The rewrite works on sentence rhythm and wording, not on facts. Quoted material, figures, names and stated conditions are meant to survive unchanged, and the diff shows every change so you can verify each one."
+              "text": "The AI Detector Humanizer rewrite works on sentence rhythm and wording, not on facts. Quoted material, figures, names and stated conditions are meant to survive unchanged, and the diff shows every change so you can verify each one. If a rewrite ever touches a fact, reject that sentence and keep or retype your original wording — the result stays editable for exactly that purpose."
             }
           },
           {
@@ -359,7 +388,7 @@
             "name": "How long can my draft be on the free version?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free browser path is built for short English drafts you want to review sentence by sentence. For whole documents, the paid cloud lane processes longer input in one pass, and its plans are listed on the pricing page."
+              "text": "The free browser path is built for short English drafts — a few paragraphs you want to review sentence by sentence, section by section. There is no hard block, but past results get harder to review as a draft grows. For whole documents, the paid cloud plan processes longer input in one pass, and its plans are listed on the pricing page."
             }
           },
           {
@@ -367,7 +396,7 @@
             "name": "Why does my score go up sometimes after rewriting?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A reading can rise when a rewrite trades detector-friendly patterns for phrasing that fits your voice, or when the draft is too short for the change to register. Try another writing tone, and judge the result by reading it, not by the number alone."
+              "text": "A reading can rise when a rewrite trades detector-friendly patterns for phrasing that fits your voice, or when the draft is too short for the change to register. AI Detector Humanizer shows the signed difference rather than hiding it. Try another writing tone, edit a sentence yourself and rewrite again, and judge the result by reading it, not by the number alone."
             }
           }
         ]

@@ -90,7 +90,9 @@ export function SectionTable({ table }: { table: PageTable }) {
         </table>
       </div>
       {table.lastCheckedAt ? (
-        <p className="pg-table-note pg-checked">Checked against the payment platform on {table.lastCheckedAt}.</p>
+        <p className="pg-table-note pg-checked">
+          Checked against the payment platform on <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.
+        </p>
       ) : null}
     </>
   );

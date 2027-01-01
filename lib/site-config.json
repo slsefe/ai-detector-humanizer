@@ -6,687 +6,381 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Detector Humanizer: Rewrite and Compare Scores",
-    "description": "Check an English draft, rewrite it in your chosen tone, and compare both scores. The free browser tool shows the full rewrite without sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "8b9aac13039a8b76eff6ad2c85e3240152ac969119f79b7f60a43d3026ef39b5",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:890644e0bb20dffc1895d84e8cf12ff9a6333dd3f4bc876c6de72cb7b3814fff",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Detector Humanizer Pricing: Plans and Credits",
-    "description": "Check AI text free in your browser. Pay only for cloud rewrites: Pro at $5 a month, $50 a year, or a $2.99 credit pack of 80 generations that never expire.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "5b946e203527d323600387109295b64dcaf62ac16d7946a0929e1274fd8bbec4",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:0beeb007fd0ff4fd8892b78169c64d21b1306eb65abb2d423c0bcf091a8ef71e",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "AI Detector Humanizer: How the AI Score Works",
-    "description": "Where the AI score comes from, what a percentage point change means, and how the free on-device rewrite differs from the paid cloud rewrite.",
-    "index": false,
-    "canonical": "/methodology/",
-    "navLabel": "How scores work",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "298ea472c810bb9179f3081fea97aceb9ff1538c6651dee08092657b6aef1da0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c05a559498248691a95eeb34a62fea9594f775a2ee624f003343c87bef45cbec",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About AI Detector Humanizer",
-    "description": "AI Detector Humanizer is an independent site run by its owner: a free on-device rewrite and a paid cloud rewrite, with the AI score shown beside each result.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "52d2035285cceb850aacde006da16dfdd5699b34553baa598dbe3199d05e83bd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:e46a908278f000fc9a6ca713ac23e1e7794e9697cf39d25790f63d96f112015e",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact AI Detector Humanizer",
-    "description": "Questions about a result, a plan, billing or your data? Write through the message form on this page.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4f6305f380738e8c14b9fd5d67184c74e5eeb4c9fa97cd6ffc193bba0082bd4d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8d04551f773ba4cb95d3b6cc15b9e9a67cbf616a6118ebb76533ade490e6e839",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — AI Detector Humanizer",
-    "description": "How AI Detector Humanizer handles your text: the free rewrite never leaves your device; only paid cloud generations send input to the site's server.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b69b339a9921b7e82e52551bd9f0f7f210395e32f099dbc58f2951e123a2473f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9e54eda767fb8ff3b453ca1d51769b246296e7d0655d63edac2c8025aceebfaa",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — AI Detector Humanizer",
-    "description": "The rules for using AI Detector Humanizer: acceptable use, no guarantee of any detector's verdict, and what your rights to the rewritten text are.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a36967137e33e0e5bd4e1e148db4f446dc2c34e8b51f995e1f8bde17b45e05b8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b4c47522aa109572d43832ed76dfab43549ac88cf9be9a02ee490576b5830476",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/refunds/",
-    "contentKey": "refunds",
-    "title": "Refunds and Cancellation — AI Detector Humanizer",
-    "description": "How to cancel a Pro subscription or ask for a refund on AI Detector Humanizer, and what happens to unused generations.",
-    "index": false,
-    "canonical": "/refunds/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refunds/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9c1b03adf3c8f091e76f975f6d2c3c8982a7ec9851b78707322817f42bf33c89",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:af6e1f9ae572d0b14fd1a4239effdc5dcde36da59aad1ddd466a88f4c0fd886d",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — AI Detector Humanizer",
-    "description": "AI Detector Humanizer explains the cookies it sets, what each one is for, and how to control them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy — AI Detector Humanizer",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "8597e4c2cf75a00ca43a982a228e3b6df7be3fc492dbae891e9e2b25fdbe9726",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:eb542694f0cf42968dd130a4f1494671774f2b562258e0905dfc258fca09d633",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Request a Refund — AI Detector Humanizer",
-    "description": "How to request a refund from AI Detector Humanizer: what to include in your message, when credits count as used, and what happens next.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Request a Refund — AI Detector Humanizer",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a0c9b9316710f878d769e32b77e5bccde3bec15f72f027c71756dbf7a4ef893c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0235a388607888255b9d5b2ad69dc08bd10f8f1840ea1d7458e4ecfffb6f5e33",
-    "verdict": "not_applicable",
-    "lastModified": "2027-01-01"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Detector Humanizer: Rewrite and Compare Scores",
+      "description": "Check an English draft, rewrite it in your chosen tone, and compare both scores. The free browser tool shows the full rewrite without sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8b9aac13039a8b76eff6ad2c85e3240152ac969119f79b7f60a43d3026ef39b5",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:890644e0bb20dffc1895d84e8cf12ff9a6333dd3f4bc876c6de72cb7b3814fff",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Detector Humanizer Pricing: Plans and Credits",
+      "description": "Check AI text free in your browser. Pay only for cloud rewrites: Pro at $5 a month, $50 a year, or a $2.99 credit pack of 80 generations that never expire.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "5b946e203527d323600387109295b64dcaf62ac16d7946a0929e1274fd8bbec4",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:0beeb007fd0ff4fd8892b78169c64d21b1306eb65abb2d423c0bcf091a8ef71e",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "AI Detector Humanizer: How the AI Score Works",
+      "description": "Where the AI score comes from, what a percentage point change means, and how the free on-device rewrite differs from the paid cloud rewrite.",
+      "index": false,
+      "canonical": "/methodology/",
+      "navLabel": "How scores work",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "298ea472c810bb9179f3081fea97aceb9ff1538c6651dee08092657b6aef1da0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c05a559498248691a95eeb34a62fea9594f775a2ee624f003343c87bef45cbec",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About AI Detector Humanizer",
+      "description": "AI Detector Humanizer is an independent site run by its owner: a free on-device rewrite and a paid cloud rewrite, with the AI score shown beside each result.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "52d2035285cceb850aacde006da16dfdd5699b34553baa598dbe3199d05e83bd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e46a908278f000fc9a6ca713ac23e1e7794e9697cf39d25790f63d96f112015e",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact AI Detector Humanizer",
+      "description": "Questions about a result, a plan, billing or your data? Write through the message form on this page.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4f6305f380738e8c14b9fd5d67184c74e5eeb4c9fa97cd6ffc193bba0082bd4d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8d04551f773ba4cb95d3b6cc15b9e9a67cbf616a6118ebb76533ade490e6e839",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — AI Detector Humanizer",
+      "description": "How AI Detector Humanizer handles your text: the free rewrite never leaves your device; only paid cloud generations send input to the site's server.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b69b339a9921b7e82e52551bd9f0f7f210395e32f099dbc58f2951e123a2473f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9e54eda767fb8ff3b453ca1d51769b246296e7d0655d63edac2c8025aceebfaa",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — AI Detector Humanizer",
+      "description": "The rules for using AI Detector Humanizer: acceptable use, no guarantee of any detector's verdict, and what your rights to the rewritten text are.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a36967137e33e0e5bd4e1e148db4f446dc2c34e8b51f995e1f8bde17b45e05b8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b4c47522aa109572d43832ed76dfab43549ac88cf9be9a02ee490576b5830476",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/refunds/",
+      "contentKey": "refunds",
+      "title": "Refunds and Cancellation — AI Detector Humanizer",
+      "description": "How to cancel a Pro subscription or ask for a refund on AI Detector Humanizer, and what happens to unused generations.",
+      "index": false,
+      "canonical": "/refunds/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refunds/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9c1b03adf3c8f091e76f975f6d2c3c8982a7ec9851b78707322817f42bf33c89",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:af6e1f9ae572d0b14fd1a4239effdc5dcde36da59aad1ddd466a88f4c0fd886d",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — AI Detector Humanizer",
+      "description": "AI Detector Humanizer explains the cookies it sets, what each one is for, and how to control them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — AI Detector Humanizer",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8597e4c2cf75a00ca43a982a228e3b6df7be3fc492dbae891e9e2b25fdbe9726",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:eb542694f0cf42968dd130a4f1494671774f2b562258e0905dfc258fca09d633",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Request a Refund — AI Detector Humanizer",
+      "description": "How to request a refund from AI Detector Humanizer: what to include in your message, when credits count as used, and what happens next.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Request a Refund — AI Detector Humanizer",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a0c9b9316710f878d769e32b77e5bccde3bec15f72f027c71756dbf7a4ef893c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0235a388607888255b9d5b2ad69dc08bd10f8f1840ea1d7458e4ecfffb6f5e33",
+      "verdict": "not_applicable",
+      "lastModified": "2027-01-01"
+    }
+  ],
   "nav": [
-  {
-    "label": "Tool",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "How scores work",
-    "href": "/methodology/"
-  }
-],
+    {
+      "label": "Tool",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "How scores work",
+      "href": "/methodology/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#edf1f5",
-  "surface": "#ffffff",
-  "text": "#172530",
-  "accent": "#652033",
-  "font": "Public Sans, sans-serif"
-},
-  "visual": {
-  "navigationModel": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "worked-example",
-    "tone-and-meaning",
-    "reading-scores",
-    "troubleshooting",
-    "local-or-cloud",
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    ""
-  ],
-  "typeScale": 1.28,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#edf1f5",
     "surface": "#ffffff",
     "text": "#172530",
     "accent": "#652033",
-    "secondary": "#dce5ed",
-    "gradient": {
-      "angle": 150,
-      "from": "#ddd8de",
-      "to": "#c4b2bb"
+    "font": "Public Sans, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "worked-example",
+      "tone-and-meaning",
+      "reading-scores",
+      "troubleshooting",
+      "local-or-cloud",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      ""
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#edf1f5",
+      "surface": "#ffffff",
+      "text": "#172530",
+      "accent": "#652033",
+      "secondary": "#dce5ed",
+      "gradient": {
+        "angle": 150,
+        "from": "#ddd8de",
+        "to": "#c4b2bb"
+      },
+      "font": "Public Sans, sans-serif",
+      "headingFont": "Newsreader, Georgia, serif"
     },
-    "font": "Public Sans, sans-serif",
-    "headingFont": "Newsreader, Georgia, serif"
-  },
-  "variantDefaults": {
-    "tool": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "tool": ""
     },
-    "headingTracking": "-0.02em",
-    "textureOpacity": 0
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1
+      },
+      "headingTracking": "-0.02em",
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The draft outranks the score",
+      "lede": "Rewrite your English draft, review each change, and take the full editable text with you."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "The draft outranks the score",
-    "lede": "Rewrite your English draft, review each change, and take the full editable text with you."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
   "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "stack",
-        "variant": "套件工具首屏",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "单稿起步，完成时用跨轨成对读数连接原稿和修订",
-            "source": "tool",
-            "capability": "draft-revision"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "worked-example"
-      },
-      {
-        "type": "prose",
-        "source": "tone-and-meaning"
-      },
-      {
-        "type": "prose",
-        "source": "reading-scores"
-      },
-      {
-        "type": "prose",
-        "source": "troubleshooting"
-      },
-      {
-        "type": "prose",
-        "source": "local-or-cloud"
-      },
-      {
-        "type": "faq",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "唯一结尾动作，锚回本页工具"
-      },
-      {
-        "type": "footer"
-      }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "variant": "一套账期切换内共用免费及单买包，订阅按周期切换",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps",
-          "source": "what-it-measures"
-        },
-        {
-          "type": "prose",
-          "source": "rewrite"
-        },
-        {
-          "type": "prose",
-          "source": "versions"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-does"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-works"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "not-handled"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "free-rewrite"
-        },
-        {
-          "type": "prose",
-          "source": "paid-cloud"
-        },
-        {
-          "type": "prose",
-          "source": "data-requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "service"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "rights-liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refunds/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "prose",
-          "source": "credits"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-do-not-set"
-        },
-        {
-          "type": "prose",
-          "source": "controlling-cookies"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-request"
-        },
-        {
-          "type": "prose",
-          "source": "how-we-handle"
-        },
-        {
-          "type": "prose",
-          "source": "cancelling-versus-refunding"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -741,258 +435,584 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "一套账期切换内共用免费及单买包，订阅按周期切换",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps",
+            "source": "what-it-measures"
+          },
+          {
+            "type": "prose",
+            "source": "rewrite"
+          },
+          {
+            "type": "prose",
+            "source": "versions"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-does"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "not-handled"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "free-rewrite"
+          },
+          {
+            "type": "prose",
+            "source": "paid-cloud"
+          },
+          {
+            "type": "prose",
+            "source": "data-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "rights-liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refunds/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "credits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-do-not-set"
+          },
+          {
+            "type": "prose",
+            "source": "controlling-cookies"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-request"
+          },
+          {
+            "type": "prose",
+            "source": "how-we-handle"
+          },
+          {
+            "type": "prose",
+            "source": "cancelling-versus-refunding"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "套件工具首屏",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "单稿起步，完成时用跨轨成对读数连接原稿和修订",
+                "source": "tool",
+                "capability": "draft-revision"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "worked-example"
+          },
+          {
+            "type": "prose",
+            "source": "tone-and-meaning"
+          },
+          {
+            "type": "prose",
+            "source": "reading-scores"
+          },
+          {
+            "type": "prose",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "prose",
+            "source": "local-or-cloud"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "唯一结尾动作，锚回本页工具"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "draft-revision",
-    "title": "AI Detector Humanizer",
-    "jtbd": "Use the same pinned Desklib ai-text-detector-v1.01 ONNX model to score the English draft and revised editable text by paragraph and as a whole, rewrite selected passages in the chosen tone with Qwen2.5-1.5B-Instruct while preserving unselec",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "Original draft",
-        "placeholder": "Paste your English draft",
-        "required": true,
-        "multiline": true
-      },
-      {
-        "id": "tone",
-        "kind": "select",
-        "label": "Tone",
-        "options": [
-          {
-            "value": "plain",
-            "label": "Plain professional"
-          },
-          {
-            "value": "friendly",
-            "label": "Friendly"
-          },
-          {
-            "value": "formal",
-            "label": "Formal"
-          },
-          {
-            "value": "concise",
-            "label": "Concise"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Full editable rewrite",
-      "description": "Original and rewrite pattern scores, model version, short-text notice when applicable, signed percentage-point change, flagged edits with keep/revert, Copy rewrite and Download .txt. First run may dow"
-    },
-    "acceptance": [
-      {
-        "id": "keep-facts",
-        "given": {
-          "source": "The signup fee for Cedar Studio is $24. For members only, registration closes on May 18. We are writing to let you know that places are limited.",
-          "tone": "concise"
+    {
+      "id": "draft-revision",
+      "title": "AI Detector Humanizer",
+      "jtbd": "Use the same pinned Desklib ai-text-detector-v1.01 ONNX model to score the English draft and revised editable text by paragraph and as a whole, rewrite selected passages in the chosen tone with Qwen2.5-1.5B-Instruct while preserving unselec",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "Original draft",
+          "placeholder": "Paste your English draft",
+          "required": true,
+          "multiline": true
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Cedar Studio"
+        {
+          "id": "tone",
+          "kind": "select",
+          "label": "Tone",
+          "options": [
+            {
+              "value": "plain",
+              "label": "Plain professional"
+            },
+            {
+              "value": "friendly",
+              "label": "Friendly"
+            },
+            {
+              "value": "formal",
+              "label": "Formal"
+            },
+            {
+              "value": "concise",
+              "label": "Concise"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Full editable rewrite",
+        "description": "Original and rewrite pattern scores, model version, short-text notice when applicable, signed percentage-point change, flagged edits with keep/revert, Copy rewrite and Download .txt. First run may dow"
+      },
+      "acceptance": [
+        {
+          "id": "keep-facts",
+          "given": {
+            "source": "The signup fee for Cedar Studio is $24. For members only, registration closes on May 18. We are writing to let you know that places are limited.",
+            "tone": "concise"
           },
-          {
-            "kind": "contains",
-            "value": "$24"
-          },
-          {
-            "kind": "contains",
-            "value": "May 18"
-          },
-          {
-            "kind": "not-contains",
-            "value": "$42"
-          },
-          {
-            "kind": "contains",
-            "value": "percentage points"
-          }
-        ],
-        "steps": [
-          "s1",
-          "s2",
-          "s3"
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Cedar Studio"
+            },
+            {
+              "kind": "contains",
+              "value": "$24"
+            },
+            {
+              "kind": "contains",
+              "value": "May 18"
+            },
+            {
+              "kind": "not-contains",
+              "value": "$42"
+            },
+            {
+              "kind": "contains",
+              "value": "percentage points"
+            }
+          ],
+          "steps": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "免费模式仅下载公开固定权重，检测约 524 MB，改写量化约 1.22–1.79 GB；WebGPU 优先，WASM 回退；文本不外发。仅付费云模式明确告知后把输入发送本站服务器，经核验后调用批准的 Gemini Flash 通道，前后检测仍锁同版。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "text-transform"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "免费模式仅下载公开固定权重，检测约 524 MB，改写量化约 1.22–1.79 GB；WebGPU 优先，WASM 回退；文本不外发。仅付费云模式明确告知后把输入发送本站服务器，经核验后调用批准的 Gemini Flash 通道，前后检测仍锁同版。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["text-transform"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"],"reviewPricing":true},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "47735ad8d6977d204e388439087bae481635bc9b7a90ac654b16f334abffd48f",
   "assetPlan": [
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-generations.svg",
-    "subject": "Cloud generations",
-    "purpose": "",
-    "alt": "Cloud generations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud generations",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/unused-generations.svg",
-    "subject": "Unused generations",
-    "purpose": "",
-    "alt": "Unused generations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Unused generations",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/where-the-rewrite-runs.svg",
-    "subject": "Where the rewrite runs",
-    "purpose": "",
-    "alt": "Where the rewrite runs",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Where the rewrite runs",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sign-in-needed.svg",
-    "subject": "Sign-in needed",
-    "purpose": "",
-    "alt": "Sign-in needed",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Sign-in needed",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-generations.svg",
+      "subject": "Cloud generations",
+      "purpose": "",
+      "alt": "Cloud generations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud generations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/unused-generations.svg",
+      "subject": "Unused generations",
+      "purpose": "",
+      "alt": "Unused generations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Unused generations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/where-the-rewrite-runs.svg",
+      "subject": "Where the rewrite runs",
+      "purpose": "",
+      "alt": "Where the rewrite runs",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Where the rewrite runs",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sign-in-needed.svg",
+      "subject": "Sign-in needed",
+      "purpose": "",
+      "alt": "Sign-in needed",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Sign-in needed",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#edf1f5;--surface:#ffffff;--surface-alt:#dce5ed;--text:#172530;--accent:#652033;--on-accent:#ffffff;--line:#728291;--radius:8px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}h1,h2,h3{font-family:Newsreader,Georgia,serif} .ss-hero:has(.ss-tool){background:#652033;color:#fff}.ss-tool{background:var(--surface-alt);color:var(--text);border-radius:var(--radius)}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:6px;transition:background-color 140ms,transform 140ms}.ss-primary:hover:not(:disabled){background:#481523}.ss-primary:active:not(:disabled){transform:translateY(1px)}.ss-primary:disabled{background:#936073;color:#fff;cursor:not-allowed}:focus-visible{outline:3px solid currentColor;outline-offset:3px}.ss-tool :focus-visible{outline-color:#652033}textarea,select,input{color:var(--text);background:#fff;border:1px solid var(--line);border-radius:6px}textarea:hover,select:hover,input:hover{border-color:#652033}.proof-pair{background:var(--surface-alt);font-variant-numeric:tabular-nums}.ss-footer{background:#172530;color:#fff}.ss-footer a,.ss-hero-intro a{color:inherit}.ss-tool[data-state=success] .proof-pair{animation:proof-in 160ms ease-out both}@keyframes proof-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.ss-primary,.ss-tool .proof-pair{animation:none!important;transition:none!important;transform:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "draft-revision"
+    "executableCapabilityIds": [
+      "draft-revision"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Tool",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "How scores work",
-        "href": "/methodology/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refunds/"
-      },
-      {
-        "label": "Request a refund",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Tool",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "How scores work",
+          "href": "/methodology/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds/"
+        },
+        {
+          "label": "Request a refund",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site. AI scores are estimates, not proof of authorship.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ],
+    "reviewPricing": true
   }
-],
-  "footerNote": "An independent site. AI scores are estimates, not proof of authorship."
 }
