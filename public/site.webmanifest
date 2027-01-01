@@ -1,0 +1,16 @@
+{
+  "name": "AI Detector Humanizer",
+  "short_name": "AI Detector Humanizer",
+  "description": "Check an English draft, rewrite it in your chosen tone, and compare both scores. The free browser tool shows the full rewrite without sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edf1f5",
+  "theme_color": "#edf1f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

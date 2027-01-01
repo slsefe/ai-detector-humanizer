@@ -1,0 +1,46 @@
+{
+  "title": "Terms of Use — AI Detector Humanizer",
+  "description": "The rules for using AI Detector Humanizer: acceptable use, no guarantee of any detector's verdict, and what your rights to the rewritten text are.",
+  "h1": "Terms of use",
+  "heroText": "By using the site you accept these terms. The plain summary first, the full points below.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "The service",
+      "body": "AI Detector Humanizer rewrites text you provide and estimates an AI score for it. The score is an estimate, not a certification; results depend on the input and on the model version in use at the time, which can change. The service is provided as is, without a guarantee of any particular result with any third-party detector."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "You may use the tool on text you have the right to edit. You may not use it to misrepresent authorship where that would deceive a reader with a legitimate interest in knowing it, break your school's or employer's rules, or process content you do not hold rights to. Abuse can lead to an account being ended under the [refunds and cancellation](/refunds/) terms."
+    },
+    {
+      "id": "rights-liability",
+      "title": "Your rights and liability",
+      "body": "You keep all rights to the text you submit and to the rewritten output. The site's owner is not liable for decisions others make about your text, including detector verdicts. Questions about these terms go through the [contact form](/contact/); data handling is in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Detector Humanizer",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "About AI Detector Humanizer",
+  "description": "AI Detector Humanizer is an independent site run by its owner: a free on-device rewrite and a paid cloud rewrite, with the AI score shown beside each result.",
+  "h1": "About AI Detector Humanizer",
+  "heroText": "AI Detector Humanizer is an independent site run by its owner, with no company name behind it and no affiliation with any detector or writing tool it mentions.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-does",
+      "title": "What it does",
+      "body": "The site does one job: rewrite AI-sounding text and show an AI score beside the result, so you can compare before and after. The free rewrite runs in your browser, and that text is never uploaded. The paid option adds cloud processing on a stronger cloud model for harder passages.",
+      "items": [
+        {
+          "title": "Who it is for",
+          "body": "Students, marketers and non-native writers who want their drafts to read like a person wrote them, without pasting text into an account-walled service."
+        },
+        {
+          "title": "What it does not do",
+          "body": "It does not write text for you, does not guarantee any specific detector's verdict, and is not affiliated with any detector or humanizer service."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Open the tool, paste or type your draft, and the on-device rewrite runs in the browser. If a passage needs more than the device rewrite can do, the paid cloud rewrite sends that text through cloud processing instead. When the cloud model's model version is updated by its operator, results can shift slightly; the free on-device rewrite is not affected.",
+      "items": [
+        {
+          "title": "Who runs it",
+          "body": "One person. There is no team, no company and no outside investment behind the site. Questions go through the [contact form](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Detector Humanizer",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

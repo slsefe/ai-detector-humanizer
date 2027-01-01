@@ -1,0 +1,63 @@
+{
+  "title": "Cookie Policy — AI Detector Humanizer",
+  "description": "AI Detector Humanizer explains the cookies it sets, what each one is for, and how to control them in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "AI Detector Humanizer keeps cookies to a minimum: only the ones the site needs to work. This page lists what we set, why, and how you can clear or block them in your browser.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "Two kinds of cookies are enough to run this site. We set nothing for advertising and nothing to follow you across other websites.",
+      "items": [
+        {
+          "title": "Site function",
+          "body": "Small entries that keep the page working as you use it: remembering that you have closed a notice, and keeping your place in the tool between steps. These are needed for the site to run and cannot be switched off without breaking it."
+        },
+        {
+          "title": "Checkout",
+          "body": "When you buy a plan or a credit pack, our payment provider Stripe sets its own cookies during checkout to process the payment securely and prevent fraud. We do not control those cookies; Stripe describes them in its own documentation."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-set",
+      "title": "What we do not set",
+      "body": "No advertising cookies, no cross-site tracking pixels, no profiling. The free way to use the tool runs entirely on your own device, so a free session stores nothing about your text on a server at all."
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every mainstream browser lets you delete cookies or block them per site, in its privacy settings. Blocking the site-function entries may stop parts of the page from working; blocking the checkout entries can prevent a purchase from completing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you store the text I paste into the tool?",
+      "answer": "On the free path, no: the rewriting runs on your own device and your text never leaves it. Each paid cloud generation sends your input to our server to process it, as described on the privacy policy page."
+    },
+    {
+      "question": "Do you use cookies for advertising?",
+      "answer": "No. We set no advertising cookies and no cross-site tracking. The only cookies are the ones the site needs to function and the ones our payment provider sets during checkout."
+    },
+    {
+      "question": "Who can I contact about this page?",
+      "answer": "Write to us through the form on the contact page. Tell us which page you were on and what you saw, and we will answer as soon as we can."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector Humanizer"
+    }
+  }
+}

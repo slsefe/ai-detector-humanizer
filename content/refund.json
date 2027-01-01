@@ -1,0 +1,71 @@
+{
+  "title": "Request a Refund — AI Detector Humanizer",
+  "description": "How to request a refund from AI Detector Humanizer: what to include in your message, when credits count as used, and what happens next.",
+  "h1": "Request a refund",
+  "heroText": "If a purchase from AI Detector Humanizer did not do what you needed, write to us through the form on the contact page and we will sort it out. This page explains what to include and how requests are handled.",
+  "ctas": [
+    {
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to request one",
+      "body": "Refunds are handled by message, not by a button, because the details of each purchase matter.",
+      "steps": [
+        {
+          "title": "Write through the contact form",
+          "body": "Use the message form on the contact page. Put \"refund\" in the first line so it reaches the right place."
+        },
+        {
+          "title": "Include your purchase details",
+          "body": "Tell us the email address you paid with, the date of the charge, and which plan or credit pack it was. A receipt from the payment provider covers all three at once."
+        },
+        {
+          "title": "Tell us what went wrong",
+          "body": "One or two sentences on what you expected and what you got. This is what decides whether we refund, fix, or extend."
+        }
+      ]
+    },
+    {
+      "id": "how-we-handle",
+      "title": "How we handle requests",
+      "body": "Every request is read by a person, not a rule engine. Unused credit packs and purchases made in error are the clearest cases; heavy use of a subscription month before a request changes what is fair. You get a written answer either way, and the payment provider's own record of the charge is the reference for the amount and the date."
+    },
+    {
+      "id": "cancelling-versus-refunding",
+      "title": "Cancelling is not refunding",
+      "body": "You can stop a monthly or yearly plan at any time, and it simply does not renew; the full details live on the refunds and cancellation page. Cancelling keeps your remaining generations until the paid period ends, but it does not by itself return money already charged — that is what the request above is for."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What should I put in a refund message?",
+      "answer": "The email you paid with, the charge date, the plan or credit pack, and a sentence on what went wrong. With those four things we can act on the request immediately instead of writing back for details."
+    },
+    {
+      "question": "I cancelled my plan. Do I also need to ask for a refund?",
+      "answer": "Cancelling only stops the next charge; it does not return money already paid. If you want money back for a charge you have already made, send a refund request as described above."
+    },
+    {
+      "question": "Do pack credits that were never used count?",
+      "answer": "Yes. An unused credit pack is the clearest refund case, since nothing was delivered from it. Tell us in your message that the credits are untouched."
+    },
+    {
+      "question": "How will I know the outcome?",
+      "answer": "We reply through the same form thread with the decision and, when a refund is made, the amount and the date it was issued. The refund goes back to the payment method used for the purchase."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Request a refund",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector Humanizer"
+    }
+  }
+}
