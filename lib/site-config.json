@@ -1008,6 +1008,7 @@
   ],
   "footerNote": "An independent site. AI scores are estimates, not proof of authorship.",
   "contactEmail": "hello@ai-detector-humanizer.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1016,7 +1017,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LYH3M2QWL5",
     "plausible": {
