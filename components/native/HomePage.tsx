@@ -502,7 +502,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     ) : null;
 
   const proofBlock = (
-    <div data-tool-output="" data-state={phase === "success" ? "success" : "working"}>
+    <div data-capability="draft-revision" data-tool-output="" data-state={phase === "success" ? "success" : "working"}>
       <div className="proof-pair">
         {waffles}
         {changeLine != null ? (
@@ -526,15 +526,15 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
   const result =
     phase === "idle" ? (
-      <div data-tool-output="" data-state="empty" className="ss-empty">
+      <div data-capability="draft-revision" data-tool-output="" data-state="empty" className="ss-empty">
         {s.emptyDraft}
       </div>
     ) : phase === "working" && beforePct == null ? (
-      <div data-tool-output="" data-state="empty" className="ss-empty">
+      <div data-capability="draft-revision" data-tool-output="" data-state="empty" className="ss-empty">
         {s.workingNote}
       </div>
     ) : phase === "error" ? (
-      <div data-tool-output="" data-state="error">
+      <div data-capability="draft-revision" data-tool-output="" data-state="error">
         {resultText ? (
           rewriteBlock
         ) : (
