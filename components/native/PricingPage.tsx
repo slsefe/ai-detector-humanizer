@@ -8,6 +8,43 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { chromeConfigFrom, CtaRow, PageHero, SectionTable } from "./inner";
 import type { NativeRouteProps } from "./registry";
 
+/** The worked percentage-point example as bars: the product's own result,
+ * beside the plans and the comparison that sell it. A sample, marked as one. */
+function WorkedScore() {
+  return (
+    <figure className="pg-meter" data-shipsite-sample>
+      <p className="pg-meter-title">What one rewrite does to a score</p>
+      <div className="pg-meter-row">
+        <span className="pg-meter-label">Before rewrite</span>
+        <div
+          className="pg-meter-track"
+          role="img"
+          aria-label="Before the rewrite the detector read 85 percent AI."
+        >
+          <div className="pg-meter-fill pg-before" style={{ width: "85%" }} />
+        </div>
+        <span className="pg-meter-value">85% AI</span>
+      </div>
+      <div className="pg-meter-row">
+        <span className="pg-meter-label">After rewrite</span>
+        <div
+          className="pg-meter-track"
+          role="img"
+          aria-label="After the rewrite the detector read 70 percent AI."
+        >
+          <div className="pg-meter-fill pg-after" style={{ width: "70%" }} />
+        </div>
+        <span className="pg-meter-value">70% AI</span>
+      </div>
+      <p className="pg-meter-delta">−15 percentage points</p>
+      <figcaption className="pg-meter-caption">
+        A sample, not a promise: the same 46-word draft read before and after one rewrite. The full worked example
+        is on <a href="/methodology/">how the score is checked</a>.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const chrome = chromeConfigFrom(config);
   const t = uiStringsFor();
@@ -74,6 +111,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         {comparison?.table ? (
           <Section id="comparison" title={comparison.title} lead={comparison.body}>
             <SectionTable table={comparison.table} />
+            <WorkedScore />
           </Section>
         ) : null}
 

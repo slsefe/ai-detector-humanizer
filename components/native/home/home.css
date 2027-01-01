@@ -315,7 +315,7 @@ a.ss-primary {
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;

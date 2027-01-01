@@ -1014,5 +1014,8 @@
       "google_sign_in"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-LYH3M2QWL5"
   }
 }

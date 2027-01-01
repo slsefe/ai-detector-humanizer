@@ -2,7 +2,7 @@
   "title": "AI Detector Humanizer Pricing: Plans and Credits",
   "description": "Check AI text free in your browser with AI Detector Humanizer. The paid cloud plans and credit packs are coming soon — today checking and rewriting run free on your own device, with no account.",
   "h1": "Pricing: free to use, paid for cloud rewrites",
-  "heroText": "The browser tool itself costs nothing: paste a draft, rewrite it in the tone you choose, and compare both scores without creating anything. The plans buy the one thing the browser cannot do: cloud processing on a stronger cloud model, for texts the on-device rewrite leaves sounding stiff. Every paid result shows its AI score so you can compare before and after.",
+  "heroText": "The plans buy the one thing the browser cannot do: cloud processing on a stronger cloud model, for texts the on-device rewrite leaves sounding stiff. Every paid result shows its AI score so you can compare before and after.",
   "ctas": [
     {
       "label": "Use the free tool",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro",
-          "body": "For writers who rewrite every week. $5 a month buys 320 cloud generations, resetting each month. Cancels anytime."
+          "body": "For writers who rewrite every week. Cancels anytime."
         },
         {
           "title": "Pro yearly",

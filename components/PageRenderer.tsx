@@ -380,10 +380,24 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // merge, so the copy's https://site.example/#organization and this
   // renderer's #organization are one @id.
   const origin = new URL(canonical).origin;
+  // Every page carries its identity and the content's last-checked day, the
+  // same marker a schema-less page gets: a page whose own schema names only
+  // other entities (FAQ, breadcrumb, Product...) gets a WebPage node beside
+  // them instead of silently dropping the date the strategy commits to.
+  const pageNode = { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) };
+  const schemaValue = synchronizedSchema.value;
+  const schemaDeclaresPage = jsonLdDeclares(schemaValue, "WebPage")
+    || jsonLdDeclares(schemaValue, "Article")
+    || jsonLdDeclares(schemaValue, "NewsArticle")
+    || jsonLdDeclares(schemaValue, "BlogPosting");
   const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(
-    isRedundantWebPageSchema(synchronizedSchema.value) || !synchronizedSchema.value
-      ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
-      : synchronizedSchema.value,
+    isRedundantWebPageSchema(schemaValue) || !schemaValue
+      ? pageNode
+      : schemaDeclaresPage
+        ? schemaValue
+        : Array.isArray(schemaValue)
+          ? [...schemaValue, pageNode]
+          : [schemaValue, pageNode],
     origin,
   ), jsonLdCtx);
   const pageDate = softwarePageDate(ownSchema, route.lastModified, canonical);

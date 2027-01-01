@@ -212,6 +212,14 @@
   margin: 10px 0 0;
 }
 
+/* The plans period switch shares the site's control radius, like every
+   button on the site: its checked side reads as the primary look, its
+   unchecked side as the quiet one. */
+.ss-plan-periods,
+.ss-plan-periods > label {
+  border-radius: var(--radius-control);
+}
+
 /* Worked example (methodology): the percentage-point arithmetic as bars. -- */
 
 .pg-meter {
@@ -221,6 +229,12 @@
   background: var(--surface);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius);
+}
+
+/* As a figure (pricing, beside the comparison note) it keeps the block flow
+   of the section instead of the browser's default figure margins. */
+figure.pg-meter {
+  margin: 14px 0 0;
 }
 
 .pg-meter-title {
