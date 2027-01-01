@@ -5,7 +5,6 @@ import { Closing, Faq, PlanCard, Plans, Section } from "../../components/Layout"
 import { SiteFooter, SiteFrame, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-import { CheckoutLink } from "./checkout-link";
 import { chromeConfigFrom, CtaRow, PageHero, SectionTable } from "./inner";
 import type { NativeRouteProps } from "./registry";
 
@@ -49,7 +48,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={pro ? [pro.body] : []}
               featured
               billing="month"
-              action={<CheckoutLink tier="pro" label="Get Pro" primary />}
+              action={<span className="pg-checkout-note">Coming soon</span>}
             />
             <PlanCard
               name="Pro yearly"
@@ -59,7 +58,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={proYearly ? [proYearly.body] : []}
               featured
               billing="year"
-              action={<CheckoutLink tier="pro-annual" label="Get Pro yearly" />}
+              action={<span className="pg-checkout-note">Coming soon</span>}
             />
             <PlanCard
               name="Credit pack"
@@ -67,7 +66,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               period="once"
               terms="80 cloud generations, never expire"
               features={pack ? [pack.body] : []}
-              action={<CheckoutLink tier="pack" label="Buy credit pack" />}
+              action={<span className="pg-checkout-note">Coming soon</span>}
             />
           </Plans>
         </Section>

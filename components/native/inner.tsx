@@ -9,7 +9,6 @@ import { Points, Section } from "../../components/Layout";
 import type { PageCta, PageSection, PageTable } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
-import { CheckoutLink } from "./checkout-link";
 import type { ChromeConfig } from "../site/SiteChrome";
 import "./inner.css";
 
@@ -38,8 +37,10 @@ export function PageHero({ kicker, title, lead, aside }: { kicker: string; title
 }
 
 export function CtaLink({ cta }: { cta: PageCta }) {
+  // Free-first launch: paid plans stay listed as "Coming soon" with nothing
+  // to buy today. No checkout control renders anywhere.
   if (cta.action === "checkout" && cta.product) {
-    return <CheckoutLink tier={cta.product} label={cta.label} primary={Boolean(cta.primary)} />;
+    return <span className="pg-checkout-note">Coming soon</span>;
   }
   return (
     <Link className={`pg-btn ${cta.primary ? "pg-btn-primary" : "pg-btn-ghost"}`} href={cta.href}>
