@@ -43,7 +43,21 @@ const createPipeline = pipeline as unknown as {
   (task: "text-generation", model: string, options: PipelineOptions): Promise<TextGenerationPipeline>;
 };
 
-type PipelineOptions = { device: "webgpu" | "wasm"; dtype?: "q4f16" | "q4"; progress_callback: (event: ProgressEvent) => void };
+type PipelineOptions = NonNullable<Parameters<typeof pipeline>[2]>;
+
+// This export of Desklib includes the tokenizer and the graph, but no
+// config.json. The graph has one AI logit; use sigmoid, not a one-class softmax.
+const detectorOptions = {
+  revision: "c70d913faedf75bd47f0dca342f43f1165ee9595",
+  dtype: "q8" as "q8",
+  config: {
+    model_type: "deberta-v2",
+    architectures: ["DebertaV2ForSequenceClassification"],
+    max_position_embeddings: 512,
+    problem_type: "multi_label_classification",
+    id2label: { 0: "AI" },
+  } as unknown as PipelineOptions["config"],
+};
 type ProgressEvent = { status: string; file?: string; loaded?: number; total?: number };
 
 export type HumanizerEngine = {
@@ -92,6 +106,7 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
     let detector: TextClassificationPipeline;
     try {
       detector = await createPipeline("text-classification", DETECTOR_MODEL, {
+        ...detectorOptions,
         device,
         progress_callback: (event: ProgressEvent) => {
           const totals = aggregate(event, detectorFiles);
@@ -107,6 +122,7 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
         detectorFiles.clear();
         try {
           detector = await createPipeline("text-classification", DETECTOR_MODEL, {
+            ...detectorOptions,
             device,
             progress_callback: (event: ProgressEvent) => {
               const totals = aggregate(event, detectorFiles);
@@ -127,6 +143,7 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
     let rewriter: TextGenerationPipeline;
     try {
       rewriter = await createPipeline("text-generation", REWRITE_MODEL, {
+        revision: "d54957e3af1be04546436e874a60fe386041b244",
         device,
         dtype: device === "webgpu" ? "q4f16" : "q4",
         progress_callback: (event: ProgressEvent) => {
@@ -167,12 +184,12 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       const output = await (rewriter as unknown as (
         messages: { role: string; content: string }[],
         options: Record<string, unknown>,
-      ) => Promise<{ generated_text: string }[][]>)(messages, {
+      ) => Promise<{ generated_text: { role: string; content: string }[] }[]>)(messages, {
         max_new_tokens: rewriteTokenBudget(text),
         do_sample: false,
         return_full_text: false,
       });
-      const generated = output?.[0]?.[0]?.generated_text;
+      const generated = output?.[0]?.generated_text?.at(-1)?.content;
       if (typeof generated !== "string" || !generated.trim()) {
         throw new EngineError("rewrite", "the rewrite model returned nothing");
       }
