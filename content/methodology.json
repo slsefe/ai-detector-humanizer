@@ -1,0 +1,83 @@
+{
+  "title": "AI Detector Humanizer: How the AI Score Works",
+  "description": "Where the AI score comes from, what a percentage point change means, and how the free on-device rewrite differs from the paid cloud rewrite.",
+  "h1": "How the AI score works",
+  "heroText": "The AI score is an estimate, not a verdict. This page explains what the tool measures, what the number means, and where its limits are.",
+  "ctas": [
+    {
+      "label": "Try the rewrite",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-measures",
+      "title": "What the number measures",
+      "body": "The AI score is the tool's estimate of how much of a text reads as machine-written. It is shown as a percentage, and changes are best read in percentage points: a text scored 85% before a rewrite and 70% after has dropped 15 percentage points, not 15% of its score.",
+      "items": [
+        {
+          "title": "Per paragraph, then whole text",
+          "body": "The tool scores the text as a whole and paragraph by paragraph, so you can see which passage dragged the number up."
+        },
+        {
+          "title": "An estimate with a margin",
+          "body": "Two drafts written the same way can score a few points apart. Treat small moves of a few percentage points as noise, not proof."
+        }
+      ]
+    },
+    {
+      "id": "rewrite",
+      "title": "What the rewrite changes",
+      "body": "The free rewrite runs on your device and rephrases sentences while keeping meaning: it varies sentence length, breaks uniform rhythm, and swaps stock phrasings. The paid cloud rewrite sends the text through cloud processing on a stronger cloud model, which handles harder passages but sends your input to the site's server.",
+      "items": [
+        {
+          "title": "Check the result",
+          "body": "Read the rewritten text before using it. The score dropping is not a substitute for the rewrite still saying what you mean."
+        }
+      ]
+    },
+    {
+      "id": "versions",
+      "title": "Model versions change results",
+      "body": "A cloud model has a model version, and its operator updates it from time to time. When that happens, the rewrite's phrasing and the AI score it produces can shift a little. The free on-device rewrite is not affected by such updates. Neither the free on-device rewrite nor the paid one guarantees any specific detector will score your text a particular way: detectors update too, and this tool is not affiliated with any of them."
+    },
+    {
+      "id": "limits",
+      "title": "Limits",
+      "body": "Texts carry a word limit per rewrite; if yours is longer, the tool tells you the limit it can take. Very short texts score less reliably than long ones, whatever rewrite you use. For the plans, see [pricing](/pricing/); for who runs the site, see [about](/about/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a lower AI score guarantee the text passes every detector?",
+      "answer": "No. The score is this tool's estimate, and outside detectors use their own models. Use the score to compare your own before-and-after versions, not as a certificate."
+    },
+    {
+      "question": "Why did my score go up after a rewrite?",
+      "answer": "Rewriting can occasionally raise the estimate, especially on short texts. Try rewriting the flagged paragraphs rather than the whole text, or use the paid cloud rewrite for a stronger pass."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Detector Humanizer",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "How scores work",
+            "item": "https://site.example/methodology/"
+          }
+        ]
+      }
+    ]
+  }
+}

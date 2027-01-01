@@ -1,0 +1,79 @@
+name = "ai-detector-humanizer"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-c3792963-0e4-ai-detector-hum.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c3792963-0e4"
+PAYMENT_PROVIDER = "waffo"
+
+[env.preview]
+name = "ai-detector-humanizer-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-c3792963-0e4-ai-detector-hum.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_c3792963-0e4"
+PAYMENT_PROVIDER = "waffo"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-detector-humanizer-db-preview"
+database_id = "3a7f4cdc-bb41-4844-8b26-41cc67a83897"
+
+[env.production]
+name = "ai-detector-humanizer"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://ai-detector-humanizer.baiyslsefe.workers.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_c3792963-0e4"
+PAYMENT_PROVIDER = "waffo"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-detector-humanizer-db-prod"
+database_id = "ccd7e334-c518-4678-8da5-f92b63717fcc"

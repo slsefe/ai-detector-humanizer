@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/price.svg",
+    "/images/entities/cloud-generations.svg",
+    "/images/entities/unused-generations.svg",
+    "/images/entities/where-the-rewrite-runs.svg",
+    "/images/entities/sign-in-needed.svg"
+  ],
+  "missing": []
+}

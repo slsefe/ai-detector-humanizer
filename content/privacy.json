@@ -1,0 +1,46 @@
+{
+  "title": "Privacy Policy — AI Detector Humanizer",
+  "description": "How AI Detector Humanizer handles your text: the free rewrite never leaves your device; only paid cloud generations send input to the site's server.",
+  "h1": "Privacy policy",
+  "heroText": "Short version: the free rewrite never leaves your device. Only a paid cloud generation sends your input to the site's server.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-rewrite",
+      "title": "The free rewrite",
+      "body": "The free rewrite and the AI score run in your browser. Your text is processed on your own device and is never uploaded; the site receives nothing from that use, not even a count."
+    },
+    {
+      "id": "paid-cloud",
+      "title": "Paid cloud generations",
+      "body": "A paid cloud generation cannot run on your device, so the input is sent to the site's server for cloud processing, together with the account email you bought the plan with. The server keeps input only as long as needed to produce and deliver the result, then deletes it. The stronger cloud model's operator processes the text to generate it; its own terms apply to that processing."
+    },
+    {
+      "id": "data-requests",
+      "title": "Your requests",
+      "body": "Ask for deletion of your account data through the [contact form](/contact/) and it will be removed. This site does not sell data and carries no third-party advertising. Payment details are handled by the payment provider and never reach this site. See also the [Terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Detector Humanizer",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

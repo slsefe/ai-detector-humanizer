@@ -1,0 +1,53 @@
+{
+  "title": "Contact AI Detector Humanizer",
+  "description": "Questions about a result, a plan, billing or your data? Write through the message form on this page.",
+  "h1": "Contact and support",
+  "heroText": "Use the message form below; messages go straight to the site's owner.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write",
+      "title": "What to write about",
+      "body": "Anything about the site or a result you got: a score that looks wrong, a rewrite that lost meaning, a feature you miss, a plan or billing question, a privacy or deletion request. To make a wrong result checkable, include the text you ran, the score or output you got, and the result you expected.",
+      "items": [
+        {
+          "title": "For billing questions",
+          "body": "Name the plan, the date of the charge, and the email used at checkout. Plan details are on the [pricing page](/pricing/); refund rules on [refunds](/refunds/)."
+        }
+      ]
+    },
+    {
+      "id": "not-handled",
+      "title": "What this site cannot help with",
+      "body": "It cannot help with academic-integrity disputes at a school or journal, cannot contact detector companies on your behalf, and does not offer paid human editing. Data handling is described in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Detector Humanizer",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

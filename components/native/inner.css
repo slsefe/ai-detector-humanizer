@@ -1,0 +1,297 @@
+/* Inner pages (everything but the home tool): the proof-pale system carried
+   onto reading, pricing, contact and policy pages. Flat surfaces, the wine
+   accent for the one primary action per page, tabular figures on numbers. */
+
+.pg-hero {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 52px 0 44px;
+  background: var(--background);
+}
+
+.pg-hero-grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+.pg-hero-grid.pg-with-aside {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 940px) {
+  .pg-hero-grid.pg-with-aside {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 48px;
+  }
+}
+
+.pg-kicker {
+  margin: 0 0 10px;
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pg-title {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.pg-lead {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Cards, forms, controls ------------------------------------------------- */
+
+.pg-card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.pg-form {
+  display: grid;
+  gap: 16px;
+}
+
+.pg-field {
+  display: grid;
+  gap: 6px;
+}
+
+.pg-label {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.pg-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.pg-input,
+.pg-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--text);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-control);
+}
+
+.pg-textarea {
+  min-height: 148px;
+  resize: vertical;
+}
+
+.pg-input:focus-visible,
+.pg-textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pg-input[aria-invalid="true"],
+.pg-textarea[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
+  font: 600 0.95rem var(--font-sans), sans-serif;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.pg-btn-primary {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.pg-btn-primary:hover {
+  background: var(--accent-ink);
+}
+
+.pg-btn-primary:focus-visible,
+.pg-btn-ghost:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pg-btn-ghost {
+  color: var(--accent-ink);
+  background: transparent;
+  border-color: var(--accent-line);
+}
+
+.pg-btn-ghost:hover {
+  background: var(--accent-soft);
+}
+
+.pg-btn:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.pg-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Form states ------------------------------------------------------------ */
+
+.pg-status {
+  margin: 0;
+  min-height: 1em;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pg-status[data-ok="true"] {
+  padding: 12px 14px;
+  color: var(--ok-ink);
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-line);
+  border-radius: var(--radius-control);
+}
+
+.pg-status[data-ok="false"] {
+  padding: 12px 14px;
+  color: var(--warn-ink);
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  border-radius: var(--radius-control);
+}
+
+/* Checkout states -------------------------------------------------------- */
+
+.pg-checkout-note {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: var(--secondary-soft);
+  border: 1px dashed var(--line-soft);
+  border-radius: var(--radius-control);
+}
+
+.pg-checked {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-table-note {
+  margin: 10px 0 0;
+}
+
+/* Worked example (methodology): the percentage-point arithmetic as bars. -- */
+
+.pg-meter {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+
+.pg-meter-title {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.pg-meter-row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.pg-meter-label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pg-meter-track {
+  height: 16px;
+  background: var(--secondary-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pg-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.pg-meter-fill.pg-before {
+  background: var(--accent-idle);
+}
+
+.pg-meter-fill.pg-after {
+  background: var(--accent);
+}
+
+.pg-meter-value {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.pg-meter-delta {
+  justify-self: start;
+  padding: 3px 12px;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+}
+
+.pg-meter-caption {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .pg-meter-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
