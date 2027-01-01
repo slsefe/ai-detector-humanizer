@@ -1,0 +1,347 @@
+/* The home tool's own look: fields row, cards, proof pair columns, sample strip,
+   edit rows. Shared tokens (palette, bands, waffle, change line, statuses) live in
+   app/globals.css; everything here is composition on top of them. */
+
+.hp-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.hp-timerow {
+  display: grid;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (min-width: 720px) {
+  .hp-timerow {
+    grid-template-columns: minmax(200px, 260px) auto;
+  }
+}
+
+/* Reading sections' cards (tool, where your text goes). */
+.ss-card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 0 rgb(23 37 48 / 4%);
+}
+
+.ss-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.ss-card p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* The tool's empty result hint. */
+.ss-empty {
+  border: 1.5px dashed var(--line-soft);
+  border-radius: 14px;
+  padding: 24px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  background: rgb(255 255 255 / 55%);
+}
+
+/* The pinned-models line under the tool. */
+.ss-tool-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Proof pair columns: label above each waffle, change line full width. */
+.proof-col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.proof-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.proof-pair .ss-change-line {
+  margin: 0;
+}
+
+/* The editable rewrite. */
+.ss-rewrite {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.ss-rewrite:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Flagged edits: one row per changed or guarded sentence. */
+.ss-edits {
+  display: grid;
+  margin-top: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.ss-edits-head {
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface-alt);
+}
+
+.ss-edit {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.ss-edit-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.ss-edit-current {
+  font-weight: 600;
+}
+
+.ss-edit-from {
+  color: var(--text-muted);
+}
+
+.ss-edit-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ss-mini {
+  appearance: none;
+  border: 1px solid var(--line-soft);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.ss-mini[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent-ink);
+}
+
+.ss-mini:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Facts the rewrite must not touch. */
+.ss-fact-chip {
+  display: inline-block;
+  justify-self: start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* The worked-example strip under the tool (HeroTool's examples slot). */
+.ss-samples {
+  display: grid;
+  gap: 12px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.ss-samples-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ss-samples-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ss-sample {
+  display: grid;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.ss-sample-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ss-sample-label {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.ss-sample-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.ss-sample-text strong {
+  color: var(--text);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.ss-restore {
+  justify-self: start;
+}
+
+/* Copy / download / re-test row under the rewrite. */
+.hp-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  align-items: center;
+}
+
+/* Tool controls. */
+.ss-source,
+.ss-select,
+.ss-rewrite {
+  width: 100%;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.ss-source {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.ss-rewrite {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.ss-select {
+  min-height: 44px;
+}
+
+.ss-hint,
+.ss-edits-intro,
+.ss-edit-state {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ss-source:focus-visible,
+.ss-select:focus-visible,
+.ss-rewrite:focus-visible,
+.ss-secondary:focus-visible,
+.ss-mini:focus-visible,
+.ss-sample-try:focus-visible,
+.ss-restore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Anchors styled as the page's filled primary (Closing actions). */
+a.ss-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.ss-primary:hover {
+  background: var(--accent-ink);
+}
+
+a.ss-primary:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+a.ss-secondary.ss-action,
+.ss-restore {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+}
+
+.hp-closing-actions {
+  display: inline-flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}

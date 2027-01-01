@@ -68,7 +68,8 @@
               "Price",
               "$0",
               "$5/month",
-              "$50/year ($4.17/mo)"
+              "$50/year ($4.17/mo)",
+              "$2.99 once"
             ]
           },
           {
@@ -76,7 +77,8 @@
               "Cloud generations",
               "None",
               "320 a month",
-              "320 a month"
+              "320 a month",
+              "80, never expire"
             ]
           },
           {
@@ -84,13 +86,15 @@
               "Unused generations",
               "—",
               "Reset monthly",
-              "Reset monthly"
+              "Reset monthly",
+              "Never expire"
             ]
           },
           {
             "cells": [
               "Where the rewrite runs",
               "Your device",
+              "Cloud processing",
               "Cloud processing",
               "Cloud processing"
             ]
@@ -99,6 +103,7 @@
             "cells": [
               "Sign-in needed",
               "No",
+              "Yes, at checkout",
               "Yes, at checkout",
               "Yes, at checkout"
             ]

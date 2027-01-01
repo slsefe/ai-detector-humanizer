@@ -22,7 +22,7 @@
         },
         {
           "title": "Checkout",
-          "body": "When you buy a plan or a credit pack, our payment provider Stripe sets its own cookies during checkout to process the payment securely and prevent fraud. We do not control those cookies; Stripe describes them in its own documentation."
+          "body": "When you buy a plan or a credit pack, our payment provider sets its own cookies during checkout to process the payment securely and prevent fraud. We do not control those cookies; the provider describes them in its own documentation."
         }
       ]
     },

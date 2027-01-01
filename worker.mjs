@@ -196,13 +196,76 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { json, contact as handleContact } from "./backend/contact.mjs";
+import { resolveUser } from "./backend/identity.mjs";
+import { handleRewrite } from "./backend/rewrite.mjs";
+import { handlePayPlan, handlePayCheckout, handlePayReturn, handlePayWebhook, handlePayPortal, handlePayStatus } from "./backend/pay.mjs";
+
+// The site's own API: contact, the cloud rewrite, sign-in (via the kit) and
+// the payment routes. Everything under /api/ is answered here before the
+// asset layer runs, so the asset redirects never touch an API call.
+const API_ROUTES = {
+  "POST /api/_site/contact": handleContact,
+  "POST /api/rewrite": handleRewrite,
+  "GET /api/pay/plan": handlePayPlan,
+  "GET /api/pay/checkout": handlePayCheckout,
+  "GET /api/pay/return": handlePayReturn,
+  "POST /api/pay/webhook": handlePayWebhook,
+  "GET /api/pay/portal": handlePayPortal,
+  "GET /api/pay/status": handlePayStatus,
+};
+
+function clearSessionCookies() {
+  const headers = new Headers({ "content-type": "application/json", "cache-control": "no-store" });
+  headers.append("set-cookie", "shipsite_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+  headers.append("set-cookie", "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax");
+  headers.append("set-cookie", "shipsite_oauth_attempts=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
+  return headers;
+}
+
+async function handleApi(request, env, ctx) {
+  let pathname = "/";
+  try { pathname = new URL(request.url).pathname; } catch { return json({ ok: false, error: "bad_request" }, 400); }
+  if (!pathname.startsWith("/api/")) return null;
+  if (request.method === "GET" && pathname === "/api/auth/me") {
+    // One handler for both bridge modes, answered 200 so page loads stay
+    // free of 401 console noise.
+    try {
+      const user = await resolveUser(request, env);
+      return json({ signedIn: Boolean(user), email: user ? user.email : null }, 200, { "cache-control": "no-store" });
+    } catch { return json({ signedIn: false, email: null }, 200, { "cache-control": "no-store" }); }
+  }
+  let viaKit = null;
+  try { viaKit = await handleShipsiteAuth(request, env); } catch (error) { console.warn("shipsite_auth_failed:", String(error?.message || error).slice(0, 200)); }
+  if (viaKit) return viaKit;
+  // The unified broker secrets are not bound yet: answer honestly and let
+  // the page keep its signed-out state.
+  if (request.method === "GET" && pathname === "/api/auth/config") return json({ provider: "google", configured: false }, 200);
+  if (request.method === "POST" && pathname === "/api/auth/logout") return new Response(JSON.stringify({ ok: true }), { status: 200, headers: clearSessionCookies() });
+  if (request.method === "GET" && (pathname === "/api/auth/google/start" || pathname === "/api/auth/google/callback")) {
+    if ((request.headers.get("accept") || "").includes("application/json")) return json({ error: "google_auth_not_configured" }, 409);
+    return Response.redirect(new URL(request.url).origin + "/?sign_in=google_auth_not_configured", 302);
+  }
+  const handler = API_ROUTES[`${request.method} ${pathname}`];
+  if (!handler) return json({ ok: false, error: "not_found" }, 404, { "cache-control": "no-store" });
+  try {
+    return await handler(request, env, ctx);
+  } catch (error) {
+    console.warn("api_handler_failed:", pathname, String(error?.message || error).slice(0, 200));
+    return json({ ok: false, error: "internal_error" }, 500, { "cache-control": "no-store" });
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    const response = new URL(request.url).pathname.startsWith("/api/")
+      ? await handleApi(request, env, ctx)
+      : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -220,6 +283,7 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
