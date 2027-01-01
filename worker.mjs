@@ -201,12 +201,14 @@ import { json, contact as handleContact } from "./backend/contact.mjs";
 import { resolveUser } from "./backend/identity.mjs";
 import { handleRewrite } from "./backend/rewrite.mjs";
 import { handlePayPlan, handlePayCheckout, handlePayReturn, handlePayWebhook, handlePayPortal, handlePayStatus } from "./backend/pay.mjs";
+import { handleEvents } from "./backend/events.mjs";
 
 // The site's own API: contact, the cloud rewrite, sign-in (via the kit) and
 // the payment routes. Everything under /api/ is answered here before the
 // asset layer runs, so the asset redirects never touch an API call.
 const API_ROUTES = {
-  "POST /api/_site/contact": handleContact,
+"POST /api/_site/events": handleEvents,
+"POST /api/_site/contact": handleContact,
   "POST /api/rewrite": handleRewrite,
   "GET /api/pay/plan": handlePayPlan,
   "GET /api/pay/checkout": handlePayCheckout,

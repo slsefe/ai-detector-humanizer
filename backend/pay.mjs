@@ -5,6 +5,7 @@
 import { WaffoPancake } from "@waffo/pancake-ts";
 import { resolveUser, sha256Hex } from "./identity.mjs";
 import { ensureEntitlement } from "./rewrite.mjs";
+import { recordServerEvent } from "./events.mjs";
 
 const TIERS = {
   "pro": { amountUsd: "5.00", period: "monthly", kind: "subscription", productVar: "WAFFO_PRODUCT_PRO", monthlyQuota: 320 },
@@ -111,6 +112,18 @@ export async function handlePayCheckout(request, env, ctx) {
       orderMerchantExternalId: merchantRef,
     });
     if (!session || !session.checkoutUrl) throw new Error("waffo_no_checkout_url");
+    await recordServerEvent(env.DB, {
+      name: "checkout_started",
+      path: "/api/pay/checkout",
+      props: {
+        plan: tier,
+        amount_usd: Number(def.amountUsd),
+        provider: "waffo",
+        order_id: merchantRef,
+        test: isProduction(env) ? undefined : true,
+      },
+      dedupeKey: merchantRef,
+    });
     return new Response(null, { status: 302, headers: { location: session.checkoutUrl, "cache-control": "no-store" } });
   } catch {
     return json({ ok: false, error: "checkout_failed" }, 502);
@@ -154,7 +167,7 @@ async function settleOrder(db, siteOrderId, providerOrderId, tier, userId) {
   return true;
 }
 
-async function revokeOrder(db, order) {
+async function revokeOrder(db, order, refundId, paidEventProps) {
   const now = new Date().toISOString();
   const updated = await db
     .prepare("UPDATE orders SET status = 'refunded', refunded_at = ? WHERE id = ? AND status = 'settled' RETURNING user_id")
@@ -174,6 +187,12 @@ async function revokeOrder(db, order) {
       .bind(def.creditAmount, now, updated.user_id)
       .run();
   }
+  await recordServerEvent(db, {
+    name: "refund",
+    path: "/api/pay/webhook",
+    props: { ...(paidEventProps || {}), refund_id: refundId || undefined },
+    dedupeKey: `refund:${refundId || order.id}`,
+  });
 }
 
 export async function handlePayWebhook(request, env, ctx) {
@@ -204,21 +223,36 @@ export async function handlePayWebhook(request, env, ctx) {
   const providerOrderId = String(data.orderId || "");
   let siteOrder = null;
   if (metadata.order_ref) {
-    siteOrder = await env.DB.prepare("SELECT id, tier_id, user_id, status FROM orders WHERE id = ?").bind(String(metadata.order_ref)).first().catch(() => null);
+    siteOrder = await env.DB.prepare("SELECT id, tier_id, user_id, status, amount_usd FROM orders WHERE id = ?").bind(String(metadata.order_ref)).first().catch(() => null);
   }
   if (!siteOrder && providerOrderId) {
-    siteOrder = await env.DB.prepare("SELECT id, tier_id, user_id, status FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first().catch(() => null);
+    siteOrder = await env.DB.prepare("SELECT id, tier_id, user_id, status, amount_usd FROM orders WHERE provider_order_id = ?").bind(providerOrderId).first().catch(() => null);
   }
 
+  const refundId = String(data.refundId || providerOrderId);
+  const paidEventProps = () => ({
+    plan: siteOrder.tier_id,
+    amount_usd: Number(siteOrder.amount_usd),
+    provider: "waffo",
+    order_id: siteOrder.id,
+    test: isProduction(env) ? undefined : true,
+  });
   try {
+    const settleAndReport = async () => {
+      const granted = await settleOrder(env.DB, siteOrder.id, providerOrderId, siteOrder.tier_id, siteOrder.user_id);
+      if (!granted) return;
+      const dedupe = `${providerOrderId}:${siteOrder.id}`;
+      await recordServerEvent(env.DB, { name: "checkout_completed", path: "/api/pay/webhook", props: paidEventProps(), dedupeKey: dedupe });
+      await recordServerEvent(env.DB, { name: "purchase", path: "/api/pay/webhook", props: paidEventProps(), dedupeKey: `purchase:${dedupe}` });
+    };
     if ((type === "order.completed" || type === "checkout.completed") && siteOrder && siteOrder.status === "pending") {
-      await settleOrder(env.DB, siteOrder.id, providerOrderId, siteOrder.tier_id, siteOrder.user_id);
+      await settleAndReport();
     } else if ((type === "subscription.activated" || type === "subscription.renewed") && siteOrder && siteOrder.status === "pending") {
-      await settleOrder(env.DB, siteOrder.id, providerOrderId, siteOrder.tier_id, siteOrder.user_id);
+      await settleAndReport();
     } else if (type === "subscription.renewed" && siteOrder && siteOrder.status === "settled") {
-      await settleOrder(env.DB, siteOrder.id, providerOrderId, siteOrder.tier_id, siteOrder.user_id);
+      await settleAndReport();
     } else if (type === "refund.succeeded" && siteOrder) {
-      await revokeOrder(env.DB, siteOrder);
+      await revokeOrder(env.DB, siteOrder, refundId, paidEventProps());
     }
   } catch {
     return json({ ok: true, retriable: true }, 500);
