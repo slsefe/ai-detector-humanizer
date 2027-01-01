@@ -553,6 +553,7 @@ input[type="text"], input[type="email"] {
   background: var(--surface-alt);
   font-weight: 700;
   font-size: 14px;
+  white-space: nowrap;
 }
 .ss-table tbody tr:nth-child(even) td { background: #f6f9fb; }
 
