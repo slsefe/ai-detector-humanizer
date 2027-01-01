@@ -627,98 +627,103 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={chromeConfig} currentPath={route.path} />
       <main id="main">
         <HeroTool id="draft-tool" title={content.h1} intro={content.heroText} examples={samplesStrip}>
-          <ToolFrame
-            id="draft-tool-frame"
-            label={s.proofTitle}
-            state={phase}
-            error={errorCode ?? undefined}
-            input={
-              <div className="hp-fields">
-                <Field label={s.sourceLabel} htmlFor="hp-source">
-                  <textarea
-                    id="hp-source"
-                    ref={sourceRef}
-                    className="ss-source"
-                    rows={7}
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    placeholder={s.sourcePlaceholder}
-                    aria-describedby="hp-source-hint"
-                  />
-                </Field>
-                <p id="hp-source-hint" className="ss-hint">
-                  {s.sourceHint}
-                </p>
-                {draftReady && words < SHORT_DRAFT_WORDS ? <p className="ss-warn">{s.draftTooShort}</p> : null}
-                <div className="hp-timerow">
-                  <Field label={s.toneLabel} htmlFor="hp-tone">
-                    <select
-                      id="hp-tone"
-                      className="ss-select"
-                      value={tone}
-                      onChange={(event) => setTone(event.target.value as ToneId)}
-                    >
-                      {(Object.keys(s.tones) as ToneId[]).map((id) => (
-                        <option key={id} value={id}>
-                          {s.tones[id]}
-                        </option>
-                      ))}
-                    </select>
+          <div data-capability="draft-revision" data-operation="tool-spec" data-state={phase}>
+            <ToolFrame
+              id="draft-tool-frame"
+              label={s.proofTitle}
+              state={phase}
+              error={errorCode ?? undefined}
+              input={
+                <div className="hp-fields">
+                  <Field label={s.sourceLabel} htmlFor="hp-source">
+                    <textarea
+                      id="hp-source"
+                      data-tool-input="source"
+                      ref={sourceRef}
+                      className="ss-source"
+                      rows={7}
+                      value={draft}
+                      onChange={(event) => setDraft(event.target.value)}
+                      placeholder={s.sourcePlaceholder}
+                      aria-describedby="hp-source-hint"
+                    />
                   </Field>
-                  <PrimaryAction
-                    hint={draftReady ? undefined : s.notReadyHint}
-                    aria-busy={phase === "working"}
-                    aria-disabled={phase === "working" || !draftReady ? true : undefined}
-                    onClick={onPrimary}
-                  >
-                    {phase === "working" ? s.primaryBusy : s.primary}
-                  </PrimaryAction>
-                </div>
-                {draftReady ? (
-                  <button type="button" className="ss-mini" onClick={clearDraft}>
-                    {s.clear}
-                  </button>
-                ) : null}
-                {phase === "working" ? (
-                  <p className="ss-status" role="status">
-                    {stageLine}
+                  <p id="hp-source-hint" className="ss-hint">
+                    {s.sourceHint}
                   </p>
-                ) : null}
-                {phase === "error" ? (
-                  <div className="ss-error" role="alert">
-                    <strong>{s.errorTitle}</strong> {stageText("error", s)} —{" "}
-                    {errorCode === "model_load"
-                      ? s.errorModelDownload
-                      : errorCode === "memory"
-                        ? s.errorMemory
-                        : errorCode === "unsupported"
-                          ? s.unsupported
-                          : s.errorModelRun(errorDetail || s.stageError)}{" "}
-                    {s.errorKeepDraft}
-                    <button type="button" className="ss-mini" onClick={onPrimary}>
-                      {s.retry}
-                    </button>
+                  {draftReady && words < SHORT_DRAFT_WORDS ? <p className="ss-warn">{s.draftTooShort}</p> : null}
+                  <div className="hp-timerow">
+                    <Field label={s.toneLabel} htmlFor="hp-tone">
+                      <select
+                        id="hp-tone"
+                        data-tool-input="tone"
+                        className="ss-select"
+                        value={tone}
+                        onChange={(event) => setTone(event.target.value as ToneId)}
+                      >
+                        {(Object.keys(s.tones) as ToneId[]).map((id) => (
+                          <option key={id} value={id}>
+                            {s.tones[id]}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <PrimaryAction
+                      data-jtbd-action=""
+                      hint={draftReady ? undefined : s.notReadyHint}
+                      aria-busy={phase === "working"}
+                      aria-disabled={phase === "working" || !draftReady ? true : undefined}
+                      onClick={onPrimary}
+                    >
+                      {phase === "working" ? s.primaryBusy : s.primary}
+                    </PrimaryAction>
                   </div>
-                ) : null}
-                {sampleNote ? (
-                  <p className="ss-ok" role="status">
-                    {s.sampleLoaded}
-                    {lastDraft != null ? (
-                      <button type="button" className="ss-mini" onClick={restoreDraft}>
-                        {s.restoreDraft}
+                  {draftReady ? (
+                    <button type="button" className="ss-mini" onClick={clearDraft}>
+                      {s.clear}
+                    </button>
+                  ) : null}
+                  {phase === "working" ? (
+                    <p className="ss-status" role="status">
+                      {stageLine}
+                    </p>
+                  ) : null}
+                  {phase === "error" ? (
+                    <div className="ss-error" role="alert">
+                      <strong>{s.errorTitle}</strong> {stageText("error", s)} —{" "}
+                      {errorCode === "model_load"
+                        ? s.errorModelDownload
+                        : errorCode === "memory"
+                          ? s.errorMemory
+                          : errorCode === "unsupported"
+                            ? s.unsupported
+                            : s.errorModelRun(errorDetail || s.stageError)}{" "}
+                      {s.errorKeepDraft}
+                      <button type="button" className="ss-mini" onClick={onPrimary}>
+                        {s.retry}
                       </button>
-                    ) : null}
-                  </p>
-                ) : null}
-              </div>
-            }
-            result={result}
-          >
-            <p className="ss-tool-note">
-              {s.modelLine(DETECTOR_MODEL)} · {s.onDevice}
-              {device != null ? ` · ${s.cachedNote}` : ""}
-            </p>
-          </ToolFrame>
+                    </div>
+                  ) : null}
+                  {sampleNote ? (
+                    <p className="ss-ok" role="status">
+                      {s.sampleLoaded}
+                      {lastDraft != null ? (
+                        <button type="button" className="ss-mini" onClick={restoreDraft}>
+                          {s.restoreDraft}
+                        </button>
+                      ) : null}
+                    </p>
+                  ) : null}
+                </div>
+              }
+              result={result}
+            >
+              <p className="ss-tool-note">
+                {s.modelLine(DETECTOR_MODEL)} · {s.onDevice}
+                {device != null ? ` · ${s.cachedNote}` : ""}
+              </p>
+            </ToolFrame>
+          </div>
         </HeroTool>
         {sections.map(renderSection)}
         <Closing
