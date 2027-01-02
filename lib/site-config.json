@@ -1007,12 +1007,20 @@
     }
   ],
   "footerNote": "An independent site. AI scores are estimates, not proof of authorship.",
+  "contactEmail": "hello@ai-detector-humanizer.com",
+  "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-LYH3M2QWL5",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "ai-detector-humanizer.com"
+    }
   }
 }
