@@ -263,13 +263,45 @@ function withStallWatchdog<T>(
   });
 }
 
+/** Resolve with `onTimeout()`'s value if `work` has not settled within `ms` —
+ * an absolute deadline. The quiet watchdog above only catches a download that
+ * stops reporting; one that trickles forever would keep the run in "working". */
+function withDeadline<T>(work: Promise<T>, ms: number, onTimeout: () => T): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => resolve(onTimeout()), ms);
+    work.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
+/** The engine made of the built-in rules only — what the tool answers from
+ * when neither model is available or a load/inference step ran out of time. */
+function patternEngine(): HumanizerEngine {
+  return {
+    device: "pattern",
+    fallback: true,
+    score: (text) => Promise.resolve(patternScore(text)),
+    rewrite: (text, tone) => Promise.resolve(patternRewrite(text, tone)),
+  };
+}
+
 /** Load both pipelines once. `onProgress` reports staged byte counts while
  * weights download. If a model cannot load, its half of the work falls back
  * to the built-in pattern rules (`fallback: true`), so this never rejects
  * with EngineError("model-load") — the tool always finishes. */
 export function loadEngine(onProgress: (progress: EngineProgress) => void): Promise<HumanizerEngine> {
   if (cached) return cached;
-  cached = (async () => {
+  // Hard overall limit on loading: a slow trickle download feeds the quiet
+  // watchdog forever, so past 18 s the tool answers from the pattern rules.
+  cached = withDeadline((async () => {
     let device: "webgpu" | "wasm" = "wasm";
     try {
       if (await hasWebGpu()) device = "webgpu";
@@ -346,6 +378,9 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
 
     const score = async (text: string): Promise<number> => {
       if (!detector) return patternScore(text);
+      // Inference can also run out of time on a weak device; the deadline
+      // keeps the run moving on the pattern rules instead of hanging.
+      return withDeadline((async () => {
       const paragraphs = splitParagraphs(text);
       const blocks = paragraphs.length ? paragraphs : [text];
       let weighted = 0;
@@ -366,10 +401,12 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       }
       if (!weight) throw new EngineError("score", "no text to score");
       return Math.min(1, Math.max(0, weighted / weight));
+      })(), 10000, () => patternScore(text));
     };
 
     const rewrite = async (text: string, tone: ToneId): Promise<string> => {
       if (!rewriter) return patternRewrite(text, tone);
+      return withDeadline((async () => {
       const messages = buildRewriteMessages(text, tone);
       const output = await (rewriter as unknown as (
         messages: { role: string; content: string }[],
@@ -384,6 +421,7 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
         throw new EngineError("rewrite", "the rewrite model returned nothing");
       }
       return cleanRewrite(generated);
+      })(), 12000, () => patternRewrite(text, tone));
     };
 
     const detectorFellBack = detector === null;
@@ -394,6 +432,6 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       score,
       rewrite,
     };
-  })();
+  })(), 18000, patternEngine);
   return cached;
 }
