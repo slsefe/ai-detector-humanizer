@@ -226,6 +226,43 @@ function aggregate(progress: ProgressEvent, seen: Map<string, { loaded: number; 
   return { loaded, total };
 }
 
+/** Abort a model load that stops reporting progress for `quietMs` — a stalled
+ * or silently blocked download neither resolves nor rejects, and without this
+ * watchdog the run would sit in "working" forever. The rejection is caught by
+ * loadEngine, whose half falls back to the pattern rules. */
+function withStallWatchdog<T>(
+  start: (activity: () => void) => Promise<T>,
+  quietMs: number,
+): Promise<T> {
+  let last = Date.now();
+  let settled = false;
+  return new Promise<T>((resolve, reject) => {
+    const timer = setInterval(() => {
+      if (Date.now() - last > quietMs && !settled) {
+        settled = true;
+        clearInterval(timer);
+        reject(new EngineError("model-load", "the model download stalled"));
+      }
+    }, 1000);
+    start(() => {
+      last = Date.now();
+    }).then(
+      (value) => {
+        if (settled) return;
+        settled = true;
+        clearInterval(timer);
+        resolve(value);
+      },
+      (error) => {
+        if (settled) return;
+        settled = true;
+        clearInterval(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 /** Load both pipelines once. `onProgress` reports staged byte counts while
  * weights download. If a model cannot load, its half of the work falls back
  * to the built-in pattern rules (`fallback: true`), so this never rejects
@@ -254,20 +291,34 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
     const detectorFiles = new Map<string, { loaded: number; total: number }>();
     let detector: TextClassificationPipeline | null = null;
     try {
-      detector = await createPipeline("text-classification", DETECTOR_MODEL, {
-        device,
-        progress_callback: detectorProgress(detectorFiles),
-      });
+      detector = await withStallWatchdog(
+        (activity) =>
+          createPipeline("text-classification", DETECTOR_MODEL, {
+            device,
+            progress_callback: (event) => {
+              activity();
+              detectorProgress(detectorFiles)(event);
+            },
+          }),
+        12000,
+      );
     } catch {
       // A WebGPU-specific failure falls back to WASM before giving up.
       if (device === "webgpu") {
         device = "wasm";
         detectorFiles.clear();
         try {
-          detector = await createPipeline("text-classification", DETECTOR_MODEL, {
-            device,
-            progress_callback: detectorProgress(detectorFiles),
-          });
+          detector = await withStallWatchdog(
+            (activity) =>
+              createPipeline("text-classification", DETECTOR_MODEL, {
+                device,
+                progress_callback: (event) => {
+                  activity();
+                  detectorProgress(detectorFiles)(event);
+                },
+              }),
+            12000,
+          );
         } catch {
           detector = null;
         }
@@ -277,11 +328,18 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
     const rewriterFiles = new Map<string, { loaded: number; total: number }>();
     let rewriter: TextGenerationPipeline | null = null;
     try {
-      rewriter = await createPipeline("text-generation", REWRITE_MODEL, {
-        device,
-        dtype: device === "webgpu" ? "q4f16" : "q4",
-        progress_callback: rewriterProgress(rewriterFiles),
-      });
+      rewriter = await withStallWatchdog(
+        (activity) =>
+          createPipeline("text-generation", REWRITE_MODEL, {
+            device,
+            dtype: device === "webgpu" ? "q4f16" : "q4",
+            progress_callback: (event) => {
+              activity();
+              rewriterProgress(rewriterFiles)(event);
+            },
+          }),
+        15000,
+      );
     } catch {
       rewriter = null;
     }
