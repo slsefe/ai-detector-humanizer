@@ -208,12 +208,6 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
-  /** The owner's analytics tags, rendered production-only by the site's own
-   *  chrome (components/site/SiteChrome.tsx). Absent when the site has none. */
-  analyticsTags?: {
-    ga4?: string | null;
-    plausible?: { src: string; domain: string } | null;
-  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
