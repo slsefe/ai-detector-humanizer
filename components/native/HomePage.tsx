@@ -627,7 +627,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={chromeConfig} currentPath={route.path} />
       <main id="main">
         <HeroTool id="draft-tool" title={content.h1} intro={content.heroText} examples={samplesStrip}>
-          <div data-capability="draft-revision">
+          <div data-capability="draft-revision" data-operation="tool-spec" data-state={phase}>
           <ToolFrame
             id="draft-tool-frame"
             label={s.proofTitle}
@@ -639,6 +639,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   <textarea
                     id="hp-source"
                     ref={sourceRef}
+                    data-tool-input="source"
                     className="ss-source"
                     rows={7}
                     value={draft}
@@ -655,6 +656,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   <Field label={s.toneLabel} htmlFor="hp-tone">
                     <select
                       id="hp-tone"
+                      data-tool-input="tone"
                       className="ss-select"
                       value={tone}
                       onChange={(event) => setTone(event.target.value as ToneId)}
@@ -667,6 +669,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </select>
                   </Field>
                   <PrimaryAction
+                    data-jtbd-action="run"
                     hint={draftReady ? undefined : s.notReadyHint}
                     aria-busy={phase === "working"}
                     aria-disabled={phase === "working" || !draftReady ? true : undefined}
