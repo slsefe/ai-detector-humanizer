@@ -3,7 +3,6 @@
    accent for the one primary action per page, tabular figures on numbers. */
 
 .pg-hero {
-  border-bottom: 1px solid var(--line-soft);
   padding: 52px 0 44px;
   background: var(--background);
 }

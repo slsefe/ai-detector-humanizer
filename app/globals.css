@@ -615,12 +615,21 @@ input[type="text"], input[type="email"] {
 .ss-footer-meta {
   color: #b8c4cd;
   font-size: 13.5px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
   justify-content: space-between;
   gap: 12px;
   padding-top: 18px;
   margin-top: 26px;
+}
+
+/* Separator hairlines stay out of the page chrome: sections, FAQ rows and the
+   footer separate with space, tone and scale; lines remain only in real tables
+   and form fields (frame.css draws these borders in its kit). */
+.ss-faq { border-block-start: none; }
+details.ss-faq-item,
+main details:not([class], .ss-tool details) {
+  border-block-end: none;
+  border-block-start: none;
 }
 
 /* ---------- Frame & container ---------- */

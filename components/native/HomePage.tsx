@@ -735,20 +735,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         {sections.map(renderSection)}
         <Closing
           id="closing"
-          title={ctas[0]?.label ?? content.h1}
-          action={
-            <span className="hp-closing-actions">
-              {ctas.map((cta) => (
-                <a
-                  key={cta.href}
-                  className={cta.primary ? "ss-primary ss-action" : "ss-secondary ss-action"}
-                  href={cta.href}
-                >
-                  {cta.label}
-                </a>
-              ))}
-            </span>
-          }
+          title={ctas[0].label}
+          action={<a className="ss-primary ss-action" href="#draft-tool">{ctas[0].label}</a>}
         />
       </main>
       <SiteFooter config={chromeConfig} />
