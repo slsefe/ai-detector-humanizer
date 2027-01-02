@@ -198,6 +198,7 @@ async function retainedStyle(request, response, env, ctx) {
 
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { json, contact as handleContact } from "./backend/contact.mjs";
+import { handleEvents } from "./backend/events.mjs";
 import { resolveUser } from "./backend/identity.mjs";
 import { handleRewrite } from "./backend/rewrite.mjs";
 import { handlePayPlan, handlePayCheckout, handlePayReturn, handlePayWebhook, handlePayPortal, handlePayStatus } from "./backend/pay.mjs";
@@ -207,6 +208,7 @@ import { handlePayPlan, handlePayCheckout, handlePayReturn, handlePayWebhook, ha
 // asset layer runs, so the asset redirects never touch an API call.
 const API_ROUTES = {
   "POST /api/_site/contact": handleContact,
+  "POST /api/_site/events": handleEvents,
   "POST /api/rewrite": handleRewrite,
   "GET /api/pay/plan": handlePayPlan,
   "GET /api/pay/checkout": handlePayCheckout,
