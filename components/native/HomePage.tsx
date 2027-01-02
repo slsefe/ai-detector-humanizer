@@ -627,6 +627,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <SiteHeader config={chromeConfig} currentPath={route.path} />
       <main id="main">
         <HeroTool id="draft-tool" title={content.h1} intro={content.heroText} examples={samplesStrip}>
+          <div data-capability="draft-revision">
           <ToolFrame
             id="draft-tool-frame"
             label={s.proofTitle}
@@ -719,6 +720,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               {device != null ? ` · ${s.cachedNote}` : ""}
             </p>
           </ToolFrame>
+          </div>
         </HeroTool>
         {sections.map(renderSection)}
         <Closing
