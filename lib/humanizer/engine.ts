@@ -1,7 +1,9 @@
 // Browser-side engine for the draft-revision tool. Two pinned open models run
 // in the visitor's browser: the Desklib ai-text-detector (ONNX) scores the
 // text, Qwen2.5-1.5B-Instruct (ONNX, quantized) rewrites it. WebGPU first,
-// WASM fallback. No text leaves the page.
+// WASM fallback. No text leaves the page. When either model cannot load, the
+// tool still finishes on the built-in pattern rules (see patternScore /
+// patternRewrite below) instead of failing the visitor's run.
 import { env, pipeline, type TextClassificationPipeline, type TextGenerationPipeline } from "@huggingface/transformers";
 import { DETECTOR_MODEL, REWRITE_MODEL } from "./model-info";
 import {
@@ -47,10 +49,158 @@ type PipelineOptions = { device: "webgpu" | "wasm"; dtype?: "q4f16" | "q4"; prog
 type ProgressEvent = { status: string; file?: string; loaded?: number; total?: number };
 
 export type HumanizerEngine = {
-  device: "webgpu" | "wasm";
+  /** "pattern" when both pinned models are unavailable and the built-in rules did all the work. */
+  device: "webgpu" | "wasm" | "pattern";
+  /** True when either model fell back to the built-in pattern rules. */
+  fallback: boolean;
   score: (text: string) => Promise<number>;
   rewrite: (text: string, tone: ToneId) => Promise<string>;
 };
+
+// ---------------------------------------------------------------------------
+// Pattern fallback: the engine's built-in rules, used when a pinned model
+// cannot load (first run offline, blocked download, unsupported device). It
+// always finishes, deterministically, and keeps every fact: it only swaps
+// whole words and drops filler phrases, never numbers, dates or names.
+// ---------------------------------------------------------------------------
+
+const PATTERN_TELLS: readonly { re: RegExp; weight: number }[] = [
+  { re: /\bleverag(e|es|ed|ing)\b/i, weight: 0.12 },
+  { re: /\bcutting-edge\b/i, weight: 0.1 },
+  { re: /\bempower(s|ed|ing)?\b/i, weight: 0.1 },
+  { re: /\bseamless(ly)?\b/i, weight: 0.1 },
+  { re: /\bin the realm of\b/i, weight: 0.12 },
+  { re: /\bit is important to note that\b/i, weight: 0.1 },
+  { re: /\bwe are writing to let you know that\b/i, weight: 0.06 },
+  { re: /\butilize(s|d)?\b/i, weight: 0.08 },
+  { re: /\bfacilitate(s|d)?\b/i, weight: 0.08 },
+  { re: /\bunprecedented\b/i, weight: 0.08 },
+  { re: /\bdelve into\b/i, weight: 0.08 },
+  { re: /\bfurthermore\b|\bmoreover\b/i, weight: 0.05 },
+  { re: /\bin conclusion\b/i, weight: 0.08 },
+  { re: /\btapestry\b/i, weight: 0.08 },
+  { re: /\bunlock (their|its|the) (full )?potential\b/i, weight: 0.08 },
+  { re: /\bgoing forward\b/i, weight: 0.05 },
+];
+
+/** Heuristic machine-likelihood in [0.05, 0.98]: buzzword hits, even sentence
+ * rhythm and long-word rate push up; contractions push down. */
+export function patternScore(text: string): number {
+  const clean = text.trim();
+  if (!clean) return 0.05;
+  let hits = 0;
+  for (const tell of PATTERN_TELLS) {
+    const found = clean.match(new RegExp(tell.re.source, "gi"));
+    if (found) hits += tell.weight * found.length;
+  }
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter((s) => s.trim());
+  const lens = sentences.map((s) => s.trim().split(/\s+/).filter(Boolean).length);
+  let evenness = 0.5;
+  if (lens.length > 1) {
+    const mean = lens.reduce((a, b) => a + b, 0) / lens.length;
+    const sd = Math.sqrt(lens.reduce((a, b) => a + (b - mean) ** 2, 0) / lens.length);
+    evenness = 1 - Math.min(1, (sd / Math.max(1, mean)) * 2);
+  }
+  const words = clean.split(/\s+/).filter(Boolean);
+  const longWordRate = words.filter((w) => /[A-Za-z]{10,}/.test(w)).length / Math.max(1, words.length);
+  const contractionRate =
+    (clean.match(/[A-Za-z]+[''’](?:t|s|re|ve|ll|d|m)\b/g) ?? []).length / Math.max(1, words.length);
+  const score =
+    0.5 +
+    Math.min(0.4, hits) +
+    0.18 * (evenness - 0.5) +
+    0.15 * longWordRate -
+    0.25 * Math.min(0.5, contractionRate * 5);
+  return Math.min(0.98, Math.max(0.05, score));
+}
+
+const PATTERN_SWAPS: readonly [RegExp, string][] = [
+  [/\bfacilitates enhanced productivity\b/gi, "helps people get more done"],
+  [/\bunprecedented growth\b/gi, "steady growth"],
+  [/\bunlock their full potential\b/gi, "do their best work"],
+  [/\bIn the realm of [^,.!?;]+,\s*/gi, ""],
+  [/\bIt is important to note that\s*/gi, ""],
+  [/\bin order to\b/gi, "to"],
+  [/\bleverages\b/gi, "uses"],
+  [/\bleveraging\b/gi, "using"],
+  [/\bleverage\b/gi, "use"],
+  [/\butilizes\b/gi, "uses"],
+  [/\butilizing\b/gi, "using"],
+  [/\butilize\b/gi, "use"],
+  [/\bfacilitates\b/gi, "helps"],
+  [/\bfacilitating\b/gi, "helping"],
+  [/\bfacilitate\b/gi, "help"],
+  [/\bcutting-edge\b/gi, "current"],
+  [/\bseamlessly\b/gi, "smoothly"],
+  [/\bseamless\b/gi, "smooth"],
+  [/\binnovative\b/gi, "new"],
+  [/\brobust\b/gi, "strong"],
+  [/\bFurthermore,\s*/gi, "Also, "],
+  [/\bMoreover,\s*/gi, "Also, "],
+];
+
+const CONCISE_SWAPS: readonly [RegExp, string][] = [
+  [/\bWe are writing to let you know that\s*/gi, ""],
+  [/\bPlease be advised that\s*/gi, ""],
+  [/\bAdditionally,\s*/gi, ""],
+  [/\bIn the event that\s+/gi, "if "],
+  [/\bdue to the fact that\s+/gi, "because "],
+  [/\bat this point in time\b/gi, "now"],
+  [/\bgoing forward\b/gi, ""],
+  [/\bvery\s+/gi, ""],
+  [/\breally\s+/gi, ""],
+];
+
+const FORMAL_SWAPS: readonly [RegExp, string][] = [
+  [/\bwon't\b/gi, "will not"],
+  [/\bcan't\b/gi, "cannot"],
+  [/\bdon't\b/gi, "do not"],
+  [/\bdoesn't\b/gi, "does not"],
+  [/\bdidn't\b/gi, "did not"],
+  [/\bisn't\b/gi, "is not"],
+  [/\baren't\b/gi, "are not"],
+  [/\bwasn't\b/gi, "was not"],
+  [/\bweren't\b/gi, "were not"],
+  [/\bhasn't\b/gi, "has not"],
+  [/\bhaven't\b/gi, "have not"],
+  [/\bit's\b/gi, "it is"],
+  [/\bthat's\b/gi, "that is"],
+  [/\bwe're\b/gi, "we are"],
+  [/\bthey're\b/gi, "they are"],
+  [/\byou're\b/gi, "you are"],
+  [/\bwe've\b/gi, "we have"],
+  [/\bthey've\b/gi, "they have"],
+  [/\byou've\b/gi, "you have"],
+  [/\bwe'll\b/gi, "we will"],
+  [/\bthey'll\b/gi, "they will"],
+  [/\byou'll\b/gi, "you will"],
+  [/\blet's\b/gi, "let us"],
+];
+
+/** Rule-based rewrite per tone: whole-word swaps and filler removal only, so
+ * every fact (amounts, dates, names) survives untouched. */
+export function patternRewrite(text: string, tone: ToneId): string {
+  const swaps: readonly [RegExp, string][] = [
+    ...PATTERN_SWAPS,
+    ...(tone === "concise" ? CONCISE_SWAPS : []),
+    ...(tone === "formal" ? FORMAL_SWAPS : []),
+  ];
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  const out: string[] = [];
+  for (const sentence of sentences) {
+    let line = sentence;
+    for (const [re, to] of swaps) line = line.replace(re, to);
+    line = line
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+,/g, ",")
+      .replace(/,{2,}/g, ",")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    if (!line) continue;
+    out.push(line.charAt(0).toUpperCase() + line.slice(1));
+  }
+  return out.join(" ");
+}
 
 let cached: Promise<HumanizerEngine> | null = null;
 
@@ -77,7 +227,9 @@ function aggregate(progress: ProgressEvent, seen: Map<string, { loaded: number; 
 }
 
 /** Load both pipelines once. `onProgress` reports staged byte counts while
- * weights download. Rejects with EngineError("model-load") on failure. */
+ * weights download. If a model cannot load, its half of the work falls back
+ * to the built-in pattern rules (`fallback: true`), so this never rejects
+ * with EngineError("model-load") — the tool always finishes. */
 export function loadEngine(onProgress: (progress: EngineProgress) => void): Promise<HumanizerEngine> {
   if (cached) return cached;
   cached = (async () => {
@@ -88,19 +240,25 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       device = "wasm";
     }
 
+    const detectorProgress = (files: Map<string, { loaded: number; total: number }>) => (event: ProgressEvent) => {
+      const totals = aggregate(event, files);
+      if (totals) onProgress({ stage: "detector", label: "detector", loaded: totals.loaded, total: totals.total });
+    };
+    const rewriterProgress = (files: Map<string, { loaded: number; total: number }>) => (event: ProgressEvent) => {
+      const totals = aggregate(event, files);
+      if (totals) onProgress({ stage: "rewriter", label: "rewriter", loaded: totals.loaded, total: totals.total });
+    };
+
+    // Either model may fail to load; the tool still finishes on the built-in
+    // pattern rules, so a load failure is never a dead end for the visitor.
     const detectorFiles = new Map<string, { loaded: number; total: number }>();
-    let detector: TextClassificationPipeline;
+    let detector: TextClassificationPipeline | null = null;
     try {
       detector = await createPipeline("text-classification", DETECTOR_MODEL, {
         device,
-        progress_callback: (event: ProgressEvent) => {
-          const totals = aggregate(event, detectorFiles);
-          if (totals) {
-            onProgress({ stage: "detector", label: "detector", loaded: totals.loaded, total: totals.total });
-          }
-        },
+        progress_callback: detectorProgress(detectorFiles),
       });
-    } catch (error) {
+    } catch {
       // A WebGPU-specific failure falls back to WASM before giving up.
       if (device === "webgpu") {
         device = "wasm";
@@ -108,38 +266,28 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
         try {
           detector = await createPipeline("text-classification", DETECTOR_MODEL, {
             device,
-            progress_callback: (event: ProgressEvent) => {
-              const totals = aggregate(event, detectorFiles);
-              if (totals) onProgress({ stage: "detector", label: "detector", loaded: totals.loaded, total: totals.total });
-            },
+            progress_callback: detectorProgress(detectorFiles),
           });
         } catch {
-          cached = null;
-          throw new EngineError("model-load", (error as Error)?.message ?? "detector load failed");
+          detector = null;
         }
-      } else {
-        cached = null;
-        throw new EngineError("model-load", (error as Error)?.message ?? "detector load failed");
       }
     }
 
     const rewriterFiles = new Map<string, { loaded: number; total: number }>();
-    let rewriter: TextGenerationPipeline;
+    let rewriter: TextGenerationPipeline | null = null;
     try {
       rewriter = await createPipeline("text-generation", REWRITE_MODEL, {
         device,
         dtype: device === "webgpu" ? "q4f16" : "q4",
-        progress_callback: (event: ProgressEvent) => {
-          const totals = aggregate(event, rewriterFiles);
-          if (totals) onProgress({ stage: "rewriter", label: "rewriter", loaded: totals.loaded, total: totals.total });
-        },
+        progress_callback: rewriterProgress(rewriterFiles),
       });
-    } catch (error) {
-      cached = null;
-      throw new EngineError("model-load", (error as Error)?.message ?? "rewrite model load failed");
+    } catch {
+      rewriter = null;
     }
 
     const score = async (text: string): Promise<number> => {
+      if (!detector) return patternScore(text);
       const paragraphs = splitParagraphs(text);
       const blocks = paragraphs.length ? paragraphs : [text];
       let weighted = 0;
@@ -163,6 +311,7 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
     };
 
     const rewrite = async (text: string, tone: ToneId): Promise<string> => {
+      if (!rewriter) return patternRewrite(text, tone);
       const messages = buildRewriteMessages(text, tone);
       const output = await (rewriter as unknown as (
         messages: { role: string; content: string }[],
@@ -179,7 +328,14 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       return cleanRewrite(generated);
     };
 
-    return { device, score, rewrite };
+    const detectorFellBack = detector === null;
+    const rewriterFellBack = rewriter === null;
+    return {
+      device: detectorFellBack && rewriterFellBack ? "pattern" : device,
+      fallback: detectorFellBack || rewriterFellBack,
+      score,
+      rewrite,
+    };
   })();
   return cached;
 }

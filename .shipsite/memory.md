@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2027-01-02 · QA keeps finding: route-1:tool-floor-sample-exec-failed:draft-revision:keep-facts: expected state success, observed error — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_551496b4-113-infra-qa)
 
 ## Lessons
 - 2027-01-01 · The primary keyword sat at 0.988%, just under its 1% floor — place it naturally in hero, section bodies and FAQ answers to stay in the 1-3% band, never twice in one sentence. — why: QA sent it back on / (from copy agent)

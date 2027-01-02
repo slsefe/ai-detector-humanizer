@@ -5,8 +5,8 @@
   "heroText": "Paste a stiff or flagged English draft, see its reading from the built-in AI detector, rewrite it in the tone you choose, and compare the before and after scores on the same page with AI Detector Humanizer. The rewrite runs in your browser and is free: no sign-up, no daily count, and you get the complete editable text to copy the rewrite from — not a preview that stops after a few lines.",
   "ctas": [
     {
-      "label": "Paste your draft and check it",
-      "href": "/",
+      "label": "Rewrite and compare",
+      "href": "#draft-tool",
       "primary": true
     },
     {
@@ -77,7 +77,11 @@
       ],
       "table": {
         "caption": "The worked example before and after, with what the rewrite changed",
-        "columns": ["Original line", "Rewritten line", "What changed"],
+        "columns": [
+          "Original line",
+          "Rewritten line",
+          "What changed"
+        ],
         "rows": [
           {
             "cells": [
@@ -150,18 +154,36 @@
       ],
       "table": {
         "caption": "What each writing tone suits",
-        "columns": ["Tone", "Suits"],
+        "columns": [
+          "Tone",
+          "Suits"
+        ],
         "rows": [
-          { "cells": ["Plain professional", "Client deliverables and reports"] },
-          { "cells": ["Friendly", "Newsletters and community updates"] },
-          { "cells": ["Formal", "Documentation and letters"] }
+          {
+            "cells": [
+              "Plain professional",
+              "Client deliverables and reports"
+            ]
+          },
+          {
+            "cells": [
+              "Friendly",
+              "Newsletters and community updates"
+            ]
+          },
+          {
+            "cells": [
+              "Formal",
+              "Documentation and letters"
+            ]
+          }
         ]
       }
     },
     {
       "id": "reading-scores",
       "title": "Reading the scores",
-      "body": "The score is a reference reading from one fixed detector, shown for your original and your rewrite under identical conditions — the same pair of numbers AI Detector Humanizer puts side by side. Treated that way it answers a real question; treated as a verdict it misleads.",
+      "body": "The score is a reference reading from one fixed detector, shown for your original and your rewrite under identical conditions — the same pair of numbers AI Detector Humanizer puts side by side. Treated that way it answers a real question; treated as a verdict it misleads. Independent research reaches the same caution: [Can AI-Generated Text be Reliably Detected?](https://arxiv.org/abs/2303.11156) finds that small wording changes can swing detector scores, so a score is one signal to weigh, not a verdict.",
       "items": [
         {
           "title": "Same ruler, twice",
@@ -397,6 +419,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A reading can rise when a rewrite trades detector-friendly patterns for phrasing that fits your voice, or when the draft is too short for the change to register. AI Detector Humanizer shows the signed difference rather than hiding it. Try another writing tone, edit a sentence yourself and rewrite again, and judge the result by reading it, not by the number alone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AI Detector Humanizer work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in a current mobile browser, and the free path runs on the phone itself, so a small draft takes a moment on older devices. For whole documents, screen size and the wait both favor a laptop; the paid plans handle longer input in one pass. Either way the result is plain text you copy out — no app to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is this different from asking a chatbot to rewrite my text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A chatbot hands you a new text and nothing to check it with. Here AI Detector Humanizer puts the check, the rewrite and the before-and-after comparison on one page, shows each change so you can reject a sentence, and gives the free result complete on your own device. You stay the editor instead of proofreading a chatbot's draft from scratch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs AI Detector Humanizer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI Detector Humanizer is an independent site run by its owner, with no company name behind it and no affiliation with any detector or writing tool it mentions. That independence is also why the page never promises a particular score: it has nothing to sell except the rewrite, the comparison, and a paid plan for longer drafts. The about page gives the details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the tool write my draft for me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and that is a deliberate limit, not a missing feature. It rewrites text you bring, in a tone you choose, while leaving your facts in place. A draft written from scratch is writing work the tool is not built for; a draft that reads stiff or scored high is exactly what it is built for."
             }
           }
         ]

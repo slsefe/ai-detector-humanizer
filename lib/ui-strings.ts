@@ -84,6 +84,8 @@ export type ToolStrings = {
   errorTitle: string;
   errorKeepDraft: string;
   errorModelDownload: string;
+  /** Shown when a pinned model could not load and the built-in rules did the work instead. */
+  patternNote: string;
   errorModelRun: (detail: string) => string;
   errorMemory: string;
   errorTimeout: string;
@@ -199,6 +201,8 @@ const DEFAULT: UiStrings = {
     errorTitle: "The rewrite stopped",
     errorKeepDraft: "Your draft is untouched — nothing was sent anywhere. Fix the cause and run it again.",
     errorModelDownload: "The model files could not be downloaded. Check your connection and run it again; the download resumes from where it stopped.",
+    patternNote:
+      "Pattern estimate — the pinned models could not load on this device, so these readings come from the tool's built-in language rules. Nothing was uploaded; your facts stay untouched.",
     errorModelRun: (detail) => `The model could not process this draft (${detail}). Your draft is kept — run it again or try a shorter section.`,
     errorMemory: "This device ran out of memory loading the rewrite model. Try a smaller draft, or close other tabs and run it again.",
     errorTimeout: "The rewrite is taking unusually long on this device. You can wait — or run it again with a shorter section.",

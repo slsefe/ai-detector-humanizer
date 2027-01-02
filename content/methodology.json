@@ -77,6 +77,28 @@
             "item": "https://site.example/methodology/"
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does a lower AI score guarantee the text passes every detector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The score is this tool's estimate, and outside detectors use their own models. Use the score to compare your own before-and-after versions, not as a certificate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my score go up after a rewrite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rewriting can occasionally raise the estimate, especially on short texts. Try rewriting the flagged paragraphs rather than the whole text, or use the paid cloud rewrite for a stronger pass."
+            }
+          }
+        ]
       }
     ]
   }

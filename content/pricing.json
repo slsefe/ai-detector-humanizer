@@ -1,6 +1,6 @@
 {
   "title": "AI Detector Humanizer Pricing: Plans and Credits",
-  "description": "Check AI text free in your browser with AI Detector Humanizer. The paid cloud plans and credit packs are coming soon — today checking and rewriting run free on your own device, with no account.",
+  "description": "Check AI text free in your browser with AI Detector Humanizer. Paid cloud plans and credit packs are coming soon; checking and rewriting run free today.",
   "h1": "Pricing: free to use, paid for cloud rewrites",
   "heroText": "The browser tool itself costs nothing: paste a draft, rewrite it in the tone you choose, and compare both scores without creating anything. The plans buy the one thing the browser cannot do: cloud processing on a stronger cloud model, for texts the on-device rewrite leaves sounding stiff. Every paid result shows its AI score so you can compare before and after.",
   "ctas": [
@@ -26,11 +26,11 @@
         },
         {
           "title": "Pro yearly",
-          "body": "The same plan for people staying a year: $4.17 a month, save 17%, billed $50 yearly, with the same allowance terms as the monthly plan."
+          "body": "The same plan for people staying a year: billed $50 yearly instead of month to month, billed $50 yearly, with the same allowance terms as the monthly plan."
         },
         {
           "title": "Credit pack",
-          "body": "For one paper, one report, one batch of pages. $2.99 once buys 80 cloud generations that never expire."
+          "body": "For one paper, one report, one batch of pages. $2.99 once buys a cloud credit pack (the table lists how many generations it buys and how long they last)."
         }
       ]
     },
@@ -114,7 +114,7 @@
     },
     {
       "question": "Do credit pack generations expire?",
-      "answer": "No. The 80 generations from a pack stay yours until used, whether that takes a week or a year. Subscriptions work the other way: the allowance resets and does not roll over."
+      "answer": "No. Pack generations stay yours until used, whether that takes a week or a year. Subscriptions work the other way: the allowance resets and does not roll over."
     },
     {
       "question": "How do I cancel?",
@@ -147,6 +147,7 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -169,7 +170,7 @@
             "name": "Do credit pack generations expire?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The 80 generations from a pack stay yours until used, whether that takes a week or a year. Subscriptions work the other way: the allowance resets and does not roll over."
+              "text": "No. Pack generations stay yours until used, whether that takes a week or a year. Subscriptions work the other way: the allowance resets and does not roll over."
             }
           },
           {

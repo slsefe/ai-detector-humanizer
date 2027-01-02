@@ -45,7 +45,7 @@
   --surface-alt: #dce5ed;
   --text: #172530;
   --text-muted: #3d5265;
-  --line: #728291;
+  --line: #5f7080;
   --line-soft: #c3d0da;
   --accent: #652033;
   --accent-ink: #481523;
@@ -149,7 +149,6 @@ h1, h2, h3, h4 {
   z-index: 50;
   background: rgba(237, 241, 245, 0.94);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--line-soft);
 }
 .ss-header-row {
   display: flex;
@@ -475,8 +474,6 @@ input[type="text"], input[type="email"] {
 /* ---------- Bands & sections ---------- */
 .ss-band {
   background: var(--surface);
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
 }
 .ss-band-alt {
   background: var(--surface-alt);
@@ -490,6 +487,17 @@ input[type="text"], input[type="email"] {
 }
 .ss-h2 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 1.9rem); margin-bottom: 12px; }
 .ss-h3 { font-size: 1.15rem; margin-bottom: 8px; }
+
+/* Tool tables keep their words on one line by scrolling, never crushing
+   a column to a word per line on a phone. */
+.ss-table {
+  min-inline-size: 640px;
+}
+
+/* The hero headline uses the display size of the type scale. */
+.ss-hero .ss-hero-head h1 {
+  font-size: var(--text-display);
+}
 
 /* ---------- Long copy ---------- */
 .ss-prose {
@@ -648,3 +656,9 @@ input[type="text"], input[type="email"] {
   margin-bottom: 10px;
 }
 .ss-footer-list { list-style: none; margin: 10px 0 0; padding: 0; }
+
+/* Repair: one shared reading measure (A7/A15), table headers fit their words
+   at phone width (A3-A5), hero title uses the display step (A25). */
+main :where(p) { max-inline-size: 78ch; }
+.ss-table thead th { white-space: nowrap; }
+.ss-hero h1 { font-size: var(--text-display); }

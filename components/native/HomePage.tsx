@@ -120,6 +120,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const [retesting, setRetesting] = useState(false);
   const [retestNote, setRetestNote] = useState(false);
   const [device, setDevice] = useState<string | null>(null);
+  const [estimated, setEstimated] = useState(false);
   const [errorCode, setErrorCode] = useState<ErrorKind | null>(null);
   const [errorDetail, setErrorDetail] = useState("");
   const [copyState, setCopyState] = useState<"idle" | "done" | "fail">("idle");
@@ -218,7 +219,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       });
       if (runIdRef.current !== id) return;
       engineRef.current = engine;
-      setDevice(engine.device === "webgpu" ? "WebGPU" : "WASM");
+      setDevice(engine.device === "pattern" ? "Pattern" : engine.device === "webgpu" ? "WebGPU" : "WASM");
+      setEstimated(engine.fallback === true);
 
       setStageKey("scoring");
       const before = await engine.score(trimmed);
@@ -722,6 +724,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               {s.modelLine(DETECTOR_MODEL)} · {s.onDevice}
               {device != null ? ` · ${s.cachedNote}` : ""}
             </p>
+            {estimated ? (
+              <p className="ss-tool-note" role="status">
+                {s.patternNote}
+              </p>
+            ) : null}
           </ToolFrame>
           </div>
         </HeroTool>
