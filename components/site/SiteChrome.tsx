@@ -9,6 +9,38 @@ import { useEffect, useState, type ReactNode } from "react";
 import { SiteEvents } from "../SiteEvents";
 import { sans, serif } from "../../lib/fonts";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { isPreviewDeployment, siteConfig } from "../../lib/site-config";
+
+/** The owner's analytics tags, rendered from lib/site-config.json production
+ *  only — previews (any NEXT_PUBLIC_BUILD_ENV but "production") stay clean.
+ *  Missing ids draw nothing. External hosts are sanctioned in
+ *  scripts/csp-script-hosts.mjs; the inline gtag bootstrap is hashed into the
+ *  postbuild CSP manifest automatically. */
+function AnalyticsTags() {
+  if (isPreviewDeployment()) return null;
+  const tags = siteConfig.analyticsTags;
+  if (!tags) return null;
+  const ga4 = typeof tags.ga4 === "string" && tags.ga4 ? tags.ga4 : null;
+  const plausible =
+    tags.plausible && typeof tags.plausible.src === "string" && tags.plausible.src ? tags.plausible : null;
+  return (
+    <>
+      {ga4 ? (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`} />
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}' +
+                `gtag("js",new Date());gtag("config","${ga4}");`,
+            }}
+          />
+        </>
+      ) : null}
+      {plausible ? <script defer data-domain={plausible.domain} src={plausible.src} /> : null}
+    </>
+  );
+}
 
 export type ChromeConfig = {
   brandLogo: string | null;
@@ -25,6 +57,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
     <div className={`${sans.variable} ${serif.variable} ss-frame`}>
       <a className="ss-skip" href="#main">{t.chrome.skip}</a>
       <SiteEvents />
+      <AnalyticsTags />
       {children}
     </div>
   );
