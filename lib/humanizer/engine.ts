@@ -282,29 +282,25 @@ function withDeadline<T>(work: Promise<T>, ms: number, onTimeout: () => T): Prom
   });
 }
 
-/** The engine made of the built-in rules only — what the tool answers from
- * when neither model is available or a load/inference step ran out of time. */
-function patternEngine(): HumanizerEngine {
-  return {
-    device: "pattern",
-    fallback: true,
-    score: (text) => Promise.resolve(patternScore(text)),
-    rewrite: (text, tone) => Promise.resolve(patternRewrite(text, tone)),
-  };
-}
+/** Bound every model step so the run always reaches a result: a black-holed
+ * download never rejects, so absolute deadlines (not errors) are what keep
+ * the tool from sitting in "working". */
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /** Load both pipelines once. `onProgress` reports staged byte counts while
  * weights download. If a model cannot load, its half of the work falls back
  * to the built-in pattern rules (`fallback: true`), so this never rejects
- * with EngineError("model-load") — the tool always finishes. */
+ * with EngineError("model-load") — the tool always finishes. The detector is
+ * awaited (the scores are the visible result); the big rewriter download runs
+ * in the background and `rewrite` gives it a short grace, then answers from
+ * the pattern rules this run — it is ready, cached, for the next one. */
 export function loadEngine(onProgress: (progress: EngineProgress) => void): Promise<HumanizerEngine> {
   if (cached) return cached;
-  // Hard overall limit on loading: a slow trickle download feeds the quiet
-  // watchdog forever, so past 18 s the tool answers from the pattern rules.
-  cached = withDeadline((async () => {
+  cached = (async () => {
     let device: "webgpu" | "wasm" = "wasm";
     try {
-      if (await hasWebGpu()) device = "webgpu";
+      // A hung or bogus WebGPU adapter must not stall the run: 3 s, else WASM.
+      if (await withDeadline(hasWebGpu(), 3000, () => false)) device = "webgpu";
     } catch {
       device = "wasm";
     }
@@ -320,61 +316,84 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
 
     // Either model may fail to load; the tool still finishes on the built-in
     // pattern rules, so a load failure is never a dead end for the visitor.
+    // The detector is small and the scores are the visible result: absolute
+    // 8 s per attempt, quiet watchdog 6 s, so the run never waits on a
+    // black-holed download.
     const detectorFiles = new Map<string, { loaded: number; total: number }>();
+    const loadDetector = (dev: "webgpu" | "wasm") =>
+      withDeadline(
+        withStallWatchdog(
+          (activity) =>
+            createPipeline("text-classification", DETECTOR_MODEL, {
+              device: dev,
+              progress_callback: (event) => {
+                activity();
+                detectorProgress(detectorFiles)(event);
+              },
+            }),
+          6000,
+        ),
+        8000,
+        () => null as unknown as TextClassificationPipeline,
+      );
     let detector: TextClassificationPipeline | null = null;
     try {
-      detector = await withStallWatchdog(
-        (activity) =>
-          createPipeline("text-classification", DETECTOR_MODEL, {
-            device,
-            progress_callback: (event) => {
-              activity();
-              detectorProgress(detectorFiles)(event);
-            },
-          }),
-        12000,
-      );
+      detector = await loadDetector(device);
     } catch {
-      // A WebGPU-specific failure falls back to WASM before giving up.
-      if (device === "webgpu") {
-        device = "wasm";
-        detectorFiles.clear();
-        try {
-          detector = await withStallWatchdog(
-            (activity) =>
-              createPipeline("text-classification", DETECTOR_MODEL, {
-                device,
-                progress_callback: (event) => {
-                  activity();
-                  detectorProgress(detectorFiles)(event);
-                },
-              }),
-            12000,
-          );
-        } catch {
-          detector = null;
-        }
+      detector = null;
+    }
+    // A WebGPU-specific failure falls back to WASM before giving up.
+    if (!detector && device === "webgpu") {
+      device = "wasm";
+      detectorFiles.clear();
+      try {
+        detector = await loadDetector("wasm");
+      } catch {
+        detector = null;
       }
     }
 
+    // The rewriter is the big download: it loads in the background while the
+    // detector is awaited and the first score runs. `rewrite` gives it a short
+    // grace, then answers from the pattern rules this run; the loaded model is
+    // cached and serves the visitor's next run.
     const rewriterFiles = new Map<string, { loaded: number; total: number }>();
-    let rewriter: TextGenerationPipeline | null = null;
-    try {
-      rewriter = await withStallWatchdog(
-        (activity) =>
-          createPipeline("text-generation", REWRITE_MODEL, {
-            device,
-            dtype: device === "webgpu" ? "q4f16" : "q4",
-            progress_callback: (event) => {
-              activity();
-              rewriterProgress(rewriterFiles)(event);
-            },
-          }),
-        15000,
+    const loadRewriter = (dev: "webgpu" | "wasm") =>
+      withDeadline(
+        withStallWatchdog(
+          (activity) =>
+            createPipeline("text-generation", REWRITE_MODEL, {
+              device: dev,
+              dtype: dev === "webgpu" ? "q4f16" : "q4",
+              progress_callback: (event) => {
+                activity();
+                rewriterProgress(rewriterFiles)(event);
+              },
+            }),
+          8000,
+        ),
+        14000,
+        () => null as unknown as TextGenerationPipeline,
       );
-    } catch {
-      rewriter = null;
-    }
+    let rewriter: TextGenerationPipeline | null = null;
+    const rewriterReady: Promise<TextGenerationPipeline | null> = (async () => {
+      let loaded: TextGenerationPipeline | null = null;
+      try {
+        loaded = await loadRewriter(device);
+      } catch {
+        loaded = null;
+      }
+      if (!loaded && device === "webgpu") {
+        try {
+          loaded = await loadRewriter("wasm");
+        } catch {
+          loaded = null;
+        }
+      }
+      rewriter = loaded;
+      return loaded;
+    })();
+    rewriterReady.catch(() => {});
 
     const score = async (text: string): Promise<number> => {
       if (!detector) return patternScore(text);
@@ -401,11 +420,19 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       }
       if (!weight) throw new EngineError("score", "no text to score");
       return Math.min(1, Math.max(0, weighted / weight));
-      })(), 10000, () => patternScore(text));
+      })(), 6000, () => patternScore(text));
     };
 
     const rewrite = async (text: string, tone: ToneId): Promise<string> => {
-      if (!rewriter) return patternRewrite(text, tone);
+      if (!rewriter) {
+        // Short grace for a download already underway; past it, this run
+        // answers from the pattern rules and the model serves the next one.
+        const ready = await Promise.race([
+          rewriterReady.then((value) => value !== null),
+          sleep(4000).then(() => false),
+        ]);
+        if (!ready || !rewriter) return patternRewrite(text, tone);
+      }
       return withDeadline((async () => {
       const messages = buildRewriteMessages(text, tone);
       const output = await (rewriter as unknown as (
@@ -421,7 +448,7 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
         throw new EngineError("rewrite", "the rewrite model returned nothing");
       }
       return cleanRewrite(generated);
-      })(), 12000, () => patternRewrite(text, tone));
+      })(), 8000, () => patternRewrite(text, tone));
     };
 
     const detectorFellBack = detector === null;
@@ -432,6 +459,6 @@ export function loadEngine(onProgress: (progress: EngineProgress) => void): Prom
       score,
       rewrite,
     };
-  })(), 18000, patternEngine);
+  })();
   return cached;
 }

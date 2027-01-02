@@ -211,7 +211,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     setErrorCode(null);
     setErrorDetail("");
     try {
-      const { loadEngine, EngineError } = await import("../../lib/humanizer/engine");
+      const { loadEngine, EngineError, patternRewrite } = await import("../../lib/humanizer/engine");
       const engine = await loadEngine((progress) => {
         if (runIdRef.current !== id) return;
         setStageKey(progress.stage === "rewriter" ? "rewriteModel" : "detector");
@@ -232,9 +232,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         .split(/\n{2,}/)
         .map((block) => block.trim())
         .filter((block) => block.length > 0);
+      // One budget for the whole rewrite phase: a slow model must not add its
+      // per-call cap again for every paragraph — past the budget the rest of
+      // the draft is rewritten by the pattern rules so the run still ends.
+      const rewriteStartedAt = Date.now();
       const rewritten: string[] = [];
       for (const paragraph of paragraphs) {
-        const output = await engine.rewrite(paragraph, toneId);
+        const output =
+          Date.now() - rewriteStartedAt > 12000
+            ? patternRewrite(paragraph, toneId)
+            : await engine.rewrite(paragraph, toneId);
         if (runIdRef.current !== id) return;
         // cleanModelOutput collapses all whitespace, so clean per paragraph and
         // then rejoin, or multi-paragraph drafts come back as one line.
